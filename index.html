@@ -124,6 +124,27 @@
 .pick i{display:inline-block;font-style:normal;font-size:11.5px;color:#a8482a;margin-top:7px;font-variant-numeric:tabular-nums}
 .picktip{margin:16px 0 0;font-size:12.2px;color:#6f6757;line-height:1.7;background:#f7f4ee;border:1px dashed #e0d8c9;border-radius:9px;padding:10px 12px}
 @media(max-width:520px){.pickg{grid-template-columns:1fr 1fr}.pick em{font-size:11.2px}}
+.ed{margin-top:9px;font-size:12.3px;line-height:1.72;color:#3f474c}
+.ed b{display:inline-block;margin-right:5px;padding:1px 5px;border-radius:4px;background:#f3ece0;color:#8a5a2b;font-size:11px;font-weight:700;vertical-align:1px}
+  /* 探店原话 */
+  .quotes{margin-top:9px;border-left:3px solid #c9a86a;background:#fbf7ef;border-radius:0 8px 8px 0;padding:8px 10px}
+  .qh{font-size:11.5px;font-weight:700;color:#8a5a2b}
+  .qh i{font-style:normal;font-weight:400;color:#9a8f7d;margin-left:5px;font-size:10.5px}
+  .qp{margin:4px 0 0;font-size:12.3px;line-height:1.68;color:#3f474c}
+  .qs{margin-top:4px;font-size:10.8px;color:#8b8375}
+  .qs a{color:#2f6f73;text-decoration:none;border-bottom:1px solid #b9d3d3}
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.qgrid{grid-template-columns:1fr}}
+  .qcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .qcard h3{margin:0 0 2px;font-size:15px;font-weight:800}
+  .qcard h3 span{font-weight:400;color:#8b8375;font-size:11.5px;margin-left:6px}
+  .qcard .qi{margin-top:9px;padding-top:9px;border-top:1px dashed #eee5d6}
+  .qcard .qi:first-of-type{border-top:0;padding-top:2px;margin-top:2px}
+  .qcard .qp{font-size:12.6px}
+  .qcard .qm{font-size:10.8px;color:#8b8375;margin-top:4px}
+  .qcard .qm b{color:#8a5a2b}
+  .qcard .qm a{color:#2f6f73;text-decoration:none;border-bottom:1px solid #b9d3d3}
+.pickhd .pc{margin-left:8px;font-style:normal;font-size:11px;color:#8b8375;font-weight:400}
 </style>
 </head>
 <body>
@@ -132,9 +153,10 @@
 <header>
   <div class="kicker">Wuxi MixC · Food Map</div>
   <h1>无锡万象城 <span>全区域美食攻略</span></h1>
-  <div class="sub">东区 · 沿湖街区 · 西区，三片区域一次查清；点分布图任意一片即可筛选。</div>
+  <div class="sub">东区 · 沿湖街区 · 西区，三片区域一次查清；11 家带公众号、小红书、微博、点评、携程的探店原文，其余带编辑点评；点分布图任意一片即可筛选。</div>
   <div class="chips-top">
     <span class="pill">收录 <b id="topN">0</b> 家</span>
+    <span class="pill">探店原话 <b>11</b> 家</span>
     <span class="pill">湖景位 <b id="topL">0</b> 家</span>
     <span class="pill">人均 ≤60 元 <b id="topC">0</b> 家</span>
     <span class="pill">数据截至 <b>2026-12-01</b></span>
@@ -221,67 +243,122 @@
 
 <section class="pickwrap">
   <div class="pickhead">
-    <h2>编辑精选 · 五组推荐</h2>
-    <p>按平台口碑、稀缺性和位置挑的，理由只写一句；人均为平台参考价，海鲜按时价走。</p>
+    <h2>编辑精选 · 83 家全覆盖</h2>
+    <p>83 家全部进组，一家只归一组；组内先列有实地探店的，再按区域排。理由一句，人均为平台参考价，海鲜按时价走。</p>
   </div>
 
   <div class="pickrow">
-    <div class="pickhd"><b>值得专程来</b><span>湖景位，或别的商场吃不到</span></div>
+    <div class="pickhd"><b>值得专程来</b><span>湖景位、宴请桌，或别的商场吃不到</span><i class="pc">13 家</i></div>
     <div class="pickg">
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20米桃"><b>米桃·蠡湖山房</b><em>平台4.8分，本帮菜里最稳的一家；湖景窗边位要提前订</em><i>人均121</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20松蒸"><b>松蒸 Chill Steam</b><em>西区街区2楼，蒸汽海鲜，2026年才开，整只海鲜现蒸</em><i>人均200</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20翌日食鱼"><b>翌日食鱼 HoF buranchi</b><em>沿湖街区L182，日式brunch＋花艺寿喜锅，白天最好看</em><i>人均123</i></a>
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20溪荟"><b>溪荟·无锡宴</b><em>东区2楼，请长辈吃无锡菜的地方，有湖景包间</em><i>人均167</i></a>
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20雀蓝"><b>雀蓝川菜</b><em>外场6号楼2层，日落时候的湖景位＋枣木烤鸭</em><i>人均99</i></a>
-    </div>
-  </div>
-
-  <div class="pickrow">
-    <div class="pickhd"><b>第一次来必点</b><span>各家的招牌，点了不踩空</span></div>
-    <div class="pickg">
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20Moon向北"><b>Moon向北</b><em>鹅肝饭是招牌，蛋包饭划开有蛋液瀑布</em><i>人均108</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20NEED"><b>NEED 创意韩料</b><em>马苏里拉芝士辣炒鸡，年轻人排队的店</em><i>人均103</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20寿司郎"><b>寿司郎</b><em>无锡首家回转寿司，想吃多少拿多少</em><i>人均80</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20金泰兰"><b>KINGTHAIA 金泰兰</b><em>泰餐，酸辣够味，适合几个人拼菜</em><i>人均120</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20松蒸"><b>松蒸 Chill Steam·蒸汽料理</b><em>西区街区2楼，蒸汽海鲜，2026年才开，整只海鲜现蒸</em><i>人均200</i></a>
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20小大董"><b>小大董烤鸭</b><em>西区L2，烤鸭做得清爽，不像老派烤鸭那么油</em><i>人均150</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20三出山"><b>三出山火锅</b><em>西区L4，锅底有记忆点，适合冬天</em><i>人均130</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E7%BF%8C%E6%97%A5%E9%A3%9F%E9%B1%BC%C2%B7HoF%20buranchi"><b>翌日食鱼·HoF buranchi</b><em>沿湖街区 L182 铺；招牌 花艺寿喜锅、金枪鱼布拉塔沙拉</em><i>人均123</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%B9%8B%E5%A4%96%20Cheeway"><b>之外 Cheeway</b><em>沿湖街区；招牌 澳和直火牛肋条、砂锅洋芋油焖鸡</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%8B%BE%E5%91%B3%E7%83%B9%E9%B2%9C%C2%B7%E5%8F%B0%E5%B7%9E%E5%B0%8F%E7%BD%91%E6%B5%B7%E9%B2%9C"><b>拾味烹鲜·台州小网海鲜</b><em>沿湖 L2-23；招牌 沙蒜绿豆面、家烧大白鲳</em><i>人均129</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%9A%90%E6%9D%BE%E6%B5%B7%E9%B2%9C%E7%81%AB%E9%94%85%C2%B7%E7%B2%A4%E8%8F%9C"><b>隐松海鲜火锅·粤菜</b><em>临湖 6 号楼 1 楼 / L1-96；招牌 金牌花胶鸡、脆皮乳鸽</em><i>人均702</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E7%8E%8B%E5%93%81%E5%8F%B0%E5%A1%91%E7%89%9B%E6%8E%92"><b>王品台塑牛排</b><em>L1 层；招牌 台塑牛排套餐</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%B1%B1%E7%BC%93%E7%BC%93%E7%81%AB%E9%94%85"><b>山缓缓火锅</b><em>招牌 奶香牛胸肉</em><i>人均140</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%9C%89%E5%B1%B1%E4%B8%8D%E8%BF%9C"><b>有山不远</b><em>西区 L4；招牌 金头鲷两吃、烧椒牛肉鹅肝饭</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%BB%91%E6%98%8E%E5%8E%A6%E9%97%A8%E8%8F%9C"><b>黑明厦门菜</b><em>3–4 层「城市之眼」跨层；招牌 沙茶面、海蛎煎</em></a>
     </div>
   </div>
 
   <div class="pickrow">
-    <div class="pickhd"><b>带娃和长辈</b><span>不用抢位、老人小孩都吃得下</span></div>
+    <div class="pickhd"><b>第一次来必点</b><span>各家的招牌，点了不踩空</span><i class="pc">32 家</i></div>
+    <div class="pickg">
+      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20Moon向北"><b>Moon向北日式料理</b><em>鹅肝饭是招牌，蛋包饭划开有蛋液瀑布</em><i>人均108</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20寿司郎"><b>寿司郎</b><em>无锡首家回转寿司，想吃多少拿多少</em><i>人均80</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20三出山"><b>三出山火锅</b><em>西区L4，锅底有记忆点，适合冬天</em><i>人均130</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%87%91%E6%B3%B0%E5%85%B0%20KINGTHAIA"><b>金泰兰 KINGTHAIA</b><em>L189N / L190N；招牌 泰式咖喱、冬阴功</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E7%89%9B%E6%8E%92%E5%AE%B6%205US%27PRIME"><b>牛排家 5US'PRIME</b><em>L1-93；招牌 干式熟成牛排</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%BD%BC%E5%BE%B7%E8%A5%BF%E9%A4%90%E5%8E%85"><b>彼德西餐厅</b><em>L1-48；招牌 意面、披萨</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20Wagas%20%E6%B2%83%E6%AD%8C%E6%96%AF"><b>Wagas 沃歌斯</b><em>L1-48；招牌 沙拉、三明治</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%BE%99%E5%90%9F%E5%A4%A7%E6%B1%9F%E6%88%B7"><b>龙吟大江户</b><em>L2-24；招牌 刺身、寿司</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20NEED%20%E5%88%9B%E6%84%8F%E9%9F%A9%E5%9B%BD%E6%96%99%E7%90%86"><b>NEED 创意韩国料理</b><em>L1-78；招牌 马苏里拉芝士辣炒鸡、蜂蜜无花果雪冰</em><i>人均103</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%A5%BF%E5%A1%94%E8%80%81%E5%A4%AA%E5%A4%AA%E6%B3%A5%E7%82%89%E7%83%A4%E8%82%89"><b>西塔老太太泥炉烤肉</b><em>4 层；招牌 老太太特色瘦牛、特味牛五花</em><i>人均100</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E7%82%AD%E5%9B%B4%E6%97%A5%E5%BC%8F%E7%83%A7%E8%82%89"><b>炭围日式烧肉</b><em>F1；招牌 和牛、厚切牛舌</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%97%8F%E3%81%AE%E7%82%8E%E7%83%A4%C2%B7%E8%8D%B7%E5%B0%94%E8%92%99%E7%83%A7%E8%82%89%E9%85%92%E5%9C%BA"><b>藏の炎烤·荷尔蒙烧肉酒场</b><em>L1-61、62；招牌 内脏串、烧肉拼盘</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%B1%B1%E5%B7%9D%E5%B0%8F%E7%94%BA%E7%83%A4%E8%82%89"><b>山川小町烤肉</b><em>L1 层；招牌 烧肉拼盘、冷面</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%B1%B1%E8%91%B5%E7%82%99%C2%B7%E9%B2%9C%E8%91%B5%E7%83%A4%E8%82%89"><b>山葵炙·鲜葵烤肉</b><em>招牌 炙烤 WASABI 鳗鱼、浇汁肥牛</em><i>人均97</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%B7%A6%E5%BA%AD%E5%8F%B3%E9%99%A2%E9%B2%9C%E7%89%9B%E8%82%89%E7%81%AB%E9%94%85"><b>左庭右院鲜牛肉火锅</b><em>L4-5；招牌 鲜切吊龙、手打牛肉丸</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%8D%9E%E7%8E%8B%E9%94%85%E7%89%A9%E6%96%99%E7%90%86"><b>捞王锅物料理</b><em>L1-93 / 95；招牌 胡椒猪肚鸡</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%BA%91%E9%87%8E%E8%8F%8C%E5%A4%AB%E6%9D%BE%E8%8C%B8%E7%81%AB%E9%94%85"><b>云野菌夫松茸火锅</b><em>L1-59 / 60；招牌 松茸菌汤、野生菌拼盘</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20South%20%E4%B8%8A%E9%9D%92%E9%97%BD%E5%8D%97%E7%81%AB%E9%94%85"><b>South 上青闽南火锅</b><em>招牌 鲜切吊龙、胡椒黄鱼锅</em><i>人均138</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%B8%83%E6%AC%A3%E5%A4%A9"><b>七欣天</b><em>招牌 香辣蟹、海鲜锅</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%A4%AA%E4%BA%8C%E9%85%B8%E8%8F%9C%E9%B1%BC"><b>太二酸菜鱼</b><em>L3-33-2；招牌 老坛子酸菜鱼、脆椒小皮蛋</em><i>人均81</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%8E%A2%E9%B1%BC%C2%B7%E9%B2%9C%E9%9D%92%E6%A4%92%E7%88%BD%E9%BA%BB%E7%83%A4%E9%B1%BC"><b>探鱼·鲜青椒爽麻烤鱼</b><em>L3-31；招牌 鲜青椒烤鱼</em><i>人均90</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%8C%B4%E6%82%A6"><b>茴悦</b><em>招牌 经典谷饲牛排饭、蒜香安格斯牛肉</em><i>人均102</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%96%B0%E7%9F%B3%E5%99%A8%E7%83%A4%E8%82%89"><b>新石器烤肉</b><em>B1 层；招牌 烤肉套餐</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%98%BF%E8%90%A8%E4%B8%AD%E4%B8%9C%E6%96%99%E7%90%86"><b>阿萨中东料理</b><em>L3；招牌 烤肉拼盘、鹰嘴豆泥</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%A3%95%E7%AC%BC%E6%96%B0%E5%8D%97%E6%B4%8B%E6%96%99%E7%90%86"><b>裕笼新南洋料理</b><em>3–4 层跨层区；招牌 南洋咖喱、海南鸡</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%A4%A7%E7%99%BD%E4%BF%84"><b>大白俄</b><em>街区；招牌 红菜汤、俄式烤肉</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%87%91%E5%8C%A0%E5%AF%BF%E5%8F%B8"><b>金匠寿司</b><em>街区；招牌 手握寿司、刺身</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%B0%B4%E5%A4%A9%E5%A0%82%20Aqua%20Oasis"><b>水天堂 Aqua Oasis</b><em>L3；招牌 湖鲜、江南菜</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20O%27eat"><b>O'eat</b><em>街区；招牌 轻食、早午餐</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20sova%20%E9%9F%A9%E6%B3%95%E9%A4%90%E6%A1%8C"><b>sova 韩法餐桌</b><em>街区；招牌 韩法融合套餐</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20FRULI%20%E8%8A%99%E5%8A%9B%E8%A5%BF%E9%A4%90%E5%8E%85"><b>FRULI 芙力西餐厅</b><em>街区；招牌 牛排、意面</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%B8%8B%E9%85%92"><b>下酒</b><em>街区；招牌 下酒菜、精酿</em></a>
+    </div>
+  </div>
+
+  <div class="pickrow">
+    <div class="pickhd"><b>带娃和长辈</b><span>不辣、不用抢位，老人小孩都吃得下</span><i class="pc">14 家</i></div>
     <div class="pickg">
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20西贝"><b>西贝莜面村</b><em>东区，有儿童餐，出餐快不折腾</em><i>人均90</i></a>
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20绿茶"><b>绿茶餐厅</b><em>L2-25，便宜大碗，口味偏江南，长辈吃得惯</em><i>人均58</i></a>
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20多伦多"><b>多伦多海鲜自助</b><em>2F，自助不用挑菜，小孩自己拿</em><i>人均150</i></a>
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20合兴发"><b>合兴发茶冰室</b><em>L3，港式茶餐厅，饭面粥都有，不辣</em><i>人均60</i></a>
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20盒马"><b>盒马鲜生</b><em>西区B1，逛完直接加工现吃，最省事</em><i>人均50</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%B8%8A%E4%BA%95%E7%B2%BE%E8%87%B4%E6%96%99%E7%90%86"><b>上井精致料理</b><em>1-83 / 84；招牌 刺身、铁板烧自助</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%98%9F%E4%BC%A6%E5%A4%9A%E8%87%AA%E5%8A%A9%E6%96%99%E7%90%86%C2%B7%E6%B6%AE%E7%83%A4%E4%B8%80%E4%BD%93"><b>星伦多自助料理·涮烤一体</b><em>招牌 刺身、生蚝</em><i>人均98</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%A4%AA%E5%85%B4%E9%A4%90%E5%8E%85"><b>太兴餐厅</b><em>外场 1 层；招牌 烧味双拼、奶茶</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20HABA%20%E4%BA%B2%E5%AD%90%E8%A5%BF%E9%A4%90%E5%8E%85"><b>HABA 亲子西餐厅</b><em>2 楼；招牌 儿童套餐、意面</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%B1%AA%E5%AE%A2%E6%9D%A5%E7%89%9B%E6%8E%92"><b>豪客来牛排</b><em>LG1-45；招牌 沙朗牛排、自助沙拉吧</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%BF%85%E8%83%9C%E5%AE%A2"><b>必胜客</b><em>L1-86；招牌 超级至尊比萨、榴莲比萨</em><i>人均57</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%B8%9C%E7%9B%9B%E7%82%AD%E7%83%A4%E8%87%AA%E5%8A%A9%E6%96%99%E7%90%86"><b>东盛炭烤自助料理</b><em>L2；招牌 炭烤自助、海鲜</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20Nick%26Nicky%27s%20Family%20%E5%A6%AE%E7%90%AA%E6%B3%B0%E5%BC%8F%E5%AE%B6%E5%BA%AD%E6%96%99%E7%90%86"><b>Nick&Nicky's Family 妮琪泰式家庭料理</b><em>L3；招牌 冬阴功、泰式炒河粉</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%AC%A7%E8%AE%B0%E5%A4%A7%E6%8E%92%E6%A1%A3"><b>欧记大排档</b><em>街区；招牌 啫啫煲、烧腊</em></a>
     </div>
   </div>
 
   <div class="pickrow">
-    <div class="pickhd"><b>一个人吃</b><span>40块以内，坐下就上</span></div>
+    <div class="pickhd"><b>一个人吃</b><span>出餐快、单价低，一个人也不尴尬</span><i class="pc">9 家</i></div>
     <div class="pickg">
+      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20食其家"><b>食其家</b><em>B1-5，牛肉饭，最不挑时间</em><i>人均30</i></a>
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20池奈"><b>池奈日式咖喱蛋包饭</b><em>B1-7，一份咖喱蛋包饭搞定一顿</em><i>人均40</i></a>
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20米村拌饭"><b>米村拌饭</b><em>B1，石锅拌饭，小菜免费续</em><i>人均35</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20马记永"><b>马记永牛肉面</b><em>LG1-54-1，清汤牛肉面，快</em><i>人均35</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20椿芽"><b>椿芽杭州拌川</b><em>西区B1，现炒浇头拌川，锅气足</em><i>人均40</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20食其家"><b>食其家</b><em>B1-5，牛肉饭，最不挑时间</em><i>人均30</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%A9%AC%E8%AE%B0%E6%B0%B8%E5%85%B0%E5%B7%9E%E7%89%9B%E8%82%89%E9%9D%A2"><b>马记永兰州牛肉面</b><em>LG1-54-1；招牌 牛肉面、手抓羊肉</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%97%A0%E5%A4%95"><b>无夕</b><em>B1-3；招牌 简餐、面食</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%92%8C%E5%90%88%E6%B7%B3"><b>和合淳</b><em>B1-58；招牌 家常简餐</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%80%81%E9%9F%A9%E7%85%B8%E9%B8%A1"><b>老韩煸鸡</b><em>B1 D9；招牌 煸鸡、米饭套餐</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%A4%BF%E8%8A%BD%E9%B2%9C%E7%89%9B%E8%82%89%E6%9D%AD%E5%B7%9E%E6%8B%8C%E5%B7%9D"><b>椿芽鲜牛肉杭州拌川</b><em>B1；招牌 牛肉拌川、片儿川</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%A0%A1%E6%B2%BB%E6%B1%89%E5%A0%A1"><b>堡治汉堡</b><em>B1；招牌 牛肉堡、薯条</em></a>
     </div>
   </div>
 
   <div class="pickrow">
-    <div class="pickhd"><b>下午茶与咖啡</b><span>逛累了坐下来的地方</span></div>
+    <div class="pickhd"><b>下午茶与咖啡</b><span>逛累了坐下来的地方</span><i class="pc">15 家</i></div>
     <div class="pickg">
+      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20满记甜品"><b>满记甜品</b><em>东区，港式糖水，坐得久</em><i>人均30</i></a>
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20Grid%20Coffee"><b>Grid Coffee</b><em>东区，出品稳定，有座位</em><i>人均33</i></a>
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20茉莉奶白"><b>茉莉奶白</b><em>L152A，线条小狗联名饼干奶茶的出处（联名款今年6月已下线）</em><i>人均20</i></a>
       <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20塔夏"><b>De Coltelli 塔夏冰淇淋</b><em>西区B1，意式冰淇淋，口味多</em><i>人均30</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20SOPU"><b>SOPU 颂璞料理面包</b><em>西区B1，现烤面包，下午出炉</em><i>人均40</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20满记甜品"><b>满记甜品</b><em>东区，港式糖水，坐得久</em><i>人均30</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20SOPU"><b>SOPU 颂璞料理面包厨房</b><em>西区B1，现烤面包，下午出炉</em><i>人均40</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%9D%A2%E5%8C%85%E6%96%B0%E8%AF%AD"><b>面包新语</b><em>招牌 香奶黑方、红豆包</em><i>人均22</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20DQ%20%E5%86%B0%E6%B7%87%E6%B7%8B"><b>DQ 冰淇淋</b><em>招牌 奥利奥暴风雪</em><i>人均19</i></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20CHARLIETOWN%20%E7%BA%A2%E8%8C%B6%E5%85%AC%E5%8F%B8"><b>CHARLIETOWN 红茶公司</b><em>L153N；招牌 缤纷饼干伯爵、锡兰奶茶</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%8C%B6%E7%99%BE%E9%81%93"><b>茶百道</b><em>B1 层；招牌 焦糖饼干奶茶、杨枝甘露</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%98%BF%E5%AC%B7%E6%89%8B%E4%BD%9C"><b>阿嬷手作</b><em>东区；招牌 手作奶茶、芋泥系列</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%8C%B6%E8%8A%AD%E8%95%BE"><b>茶芭蕾</b><em>街区；招牌 鲜果茶、奶盖</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%85%A5%E5%8F%A3%E5%A4%A9%E7%89%A9"><b>入口天物</b><em>B1；招牌 烘焙、轻食</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%40AIT%20COFFEE"><b>@AIT COFFEE</b><em>B1；招牌 手冲、拿铁</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%87%91%E7%B2%92%E9%97%A8"><b>金粒门</b><em>B1；招牌 现烤点心、零食</em></a>
+      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%B8%80%E6%A0%97"><b>一栗</b><em>B1；招牌 栗子、干果</em></a>
     </div>
   </div>
-
-  <p class="picktip">时间上的实话：周末11:30、17:00之前进场基本不用等；湖景位和包间提前一天订；东区西区之间地下B1有通道直连地铁大剧院站，走路比开车快。</p>
 </section>
 
 <div class="bar">
@@ -299,9 +376,68 @@
 </div>
 
 <section style="margin-top:14px">
-  <div class="meta"><span id="count">共 0 家</span><span id="hint">点店名看位置与环境照 · 点「菜单实拍」看别人拍的菜单和出品</span></div>
+  <div class="meta"><span id="count">共 0 家</span><span id="hint">11 家带「探店原话」（公众号／小红书／微博／点评／携程原文），其余为编辑点评</span></div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty">没有匹配的店，换个关键词试试（如「火锅」「湖景」「寿司」）。</div>
+</section>
+
+<section id="quotes-sec">
+  <div class="h2"><h2>真实探店摘录 · 11 家 19 条</h2><small>公众号、小红书、微博、点评、携程公开文章的原文，逐条标出处与日期；省略处用「……」</small></div>
+  <div class="qgrid">
+    <article class="qcard">
+      <h3>米桃·蠡湖山房<span>沿湖街区 · 江浙本帮</span></h3>
+      <div class="qi"><p class="qp">“餐厅很舒适，服务也特别到位，可以赏着湖景吃无锡本帮菜。不能割舍的面筋、丰腴鲜甜的蟹粉、色香味俱全的响油鳝糊……还念念不忘汤汁清香的海鲜乌米泡饭。”</p><div class="qm"><b>公众号</b>《#一点儿也不饿#二刷无锡，五家特色美食推荐》 2026-01-03 · <a href="http://mp.weixin.qq.com/s?__biz=MzI4OTE2MzAxMA==&mid=2656705529&idx=1&sn=e8200c769a173b057dda4156a57c076d" target="_blank" rel="noopener">原文</a></div></div>
+      <div class="qi"><p class="qp">“一家老小出去聚餐，首推米桃·蠡湖山房，重新装修后更显高端明亮。198元一例的松鼠桂鱼……大呼吃起来肉疼。可选择的菜品并不是很多。”</p><div class="qm"><b>公众号</b>《吃在无锡经开区-万象城｜带孩子在外吃什么？》 2025-09-12 · <a href="http://mp.weixin.qq.com/s?__biz=MzIyNzE3ODYxNg==&mid=2651704947&idx=1&sn=b0a890a4b92c653d27438897c69b1806" target="_blank" rel="noopener">原文</a></div></div>
+    </article>
+    <article class="qcard">
+      <h3>Moon向北日式料理<span>沿湖街区 · 日料</span></h3>
+      <div class="qi"><p class="qp">“打卡了无锡万象城的向北，味道真的很在线。他们家鹅肝饭巨香，油脂香气超浓郁，每一口都超满足；地狱拉面也很绝。”</p><div class="qm"><b>微博</b>@美食安利公司 2026-02-25 · <a href="https://m.weibo.cn/detail/5270332128627207" target="_blank" rel="noopener">原文</a></div></div>
+      <div class="qi"><p class="qp">“招牌鹅肝饭浓郁醇厚，三文鱼甜虾波奇饭清新开胃。”</p><div class="qm"><b>公众号</b>《Moon向北｜盛大开业全场88折》 2026-02-11 · <a href="http://mp.weixin.qq.com/s?__biz=MjM5OTIwMjc4OA==&mid=2650891773&idx=2&sn=4cc3c8b3f1713a5247716a6216b3b494" target="_blank" rel="noopener">原文</a></div></div>
+    </article>
+    <article class="qcard">
+      <h3>松蒸 Chill Steam·蒸汽料理<span>西区街区 · 蒸汽海鲜</span></h3>
+      <div class="qi"><p class="qp">“店稍微有点藏，从星巴克对面的扶梯上二楼就能找到。最值得留肚子的还是最后那锅海鲜粥。”</p><div class="qm"><b>U Blog</b>Doris在無錫 2026-09-15 · <a href="https://blog.ulifestyle.com.hk/article/doris/4457029/" target="_blank" rel="noopener">原文</a></div></div>
+      <div class="qi"><p class="qp">“大部分海鲜都是放盘子里蒸的，所以最后的粥就有点寡淡，没啥鲜味。一个个菜接着蒸，来不及吃就容易冷。”</p><div class="qm"><b>微博</b>@糖糖和胖秘（反面） 2026-10-27 · <a href="https://m.weibo.cn/status/5358843735310977" target="_blank" rel="noopener">原文</a></div></div>
+    </article>
+    <article class="qcard">
+      <h3>之外 Cheeway<span>沿湖街区 · 融合菜</span></h3>
+      <div class="qi"><p class="qp">“之外Cheeway，是万象城人气很高的湖景融合小馆。大面积暖调灯光，窗边直面蠡湖，日落时段的窗边位常常需要提前预约。砂锅洋芋油焖鸡是桌桌必点，土豆炖得绵密软糯，鸡肉入味，微辣的汤汁拌米饭十分过瘾。”</p><div class="qm"><b>今日头条</b>无锡漂亮饭推荐 2026-08-22 · <a href="https://www.toutiao.com/article/7677200572226798124/" target="_blank" rel="noopener">原文</a></div></div>
+    </article>
+    <article class="qcard">
+      <h3>有山不远<span>万象城三期 · 森系融合</span></h3>
+      <div class="qi"><p class="qp">“同一片区的有山不远，走森系治愈路线，满屋绿植搭配原木装修，夜晚落地窗外城市灯火尽收眼底。金头鲷两吃很有特色，一部分做刺身品尝鱼肉清甜，剩下鱼骨加工成椒盐。烧椒牛肉鹅肝饭，鹅肝绵密，烧椒带来微微辣感。”</p><div class="qm"><b>今日头条</b>无锡漂亮饭推荐 2026-08-22 · <a href="https://www.toutiao.com/article/7677200572226798124/" target="_blank" rel="noopener">原文</a></div></div>
+    </article>
+    <article class="qcard">
+      <h3>溪荟·无锡宴<span>东区 2 楼 · 本帮宴请</span></h3>
+      <div class="qi"><p class="qp">“一张张餐桌错落分布在落地窗前，波光粼粼的湖景尽收眼底。餐厅设有大小不同的各色包厢，每个包厢都以无锡特色命名。梁溪脆鳝……每一块都外酥里嫩。溪荟选用的都是1.8斤的鲜活松叶蟹。”</p><div class="qm"><b>公众号</b>《万象寻味丨时令好味，冬日温暖上新~》 2024-11-20 · <a href="http://mp.weixin.qq.com/s?__biz=MzA3MjAxNzQzNw==&mid=2652234210&idx=3&sn=e83bd1c19c9397ad07b328d63562f119" target="_blank" rel="noopener">原文</a></div></div>
+    </article>
+    <article class="qcard">
+      <h3>雀蓝川菜<span>外场 6 号楼 2 层 · 川菜</span></h3>
+      <div class="qi"><p class="qp">“整个餐厅以Tiffany蓝为主调……位于别墅二楼的雀蓝川菜，还设有特别的湖景席位。湖景席位不接受预订，讲究先到先得。”</p><div class="qm"><b>公众号</b>《吃川菜嘛？这里的风景独好！》 2019-09-08 · <a href="http://mp.weixin.qq.com/s?__biz=MzUzNDMyOTgxMg==&mid=2247483657&idx=1&sn=c86c91cb283acf6dac81c53929d55d04" target="_blank" rel="noopener">原文</a></div></div>
+      <div class="qi"><p class="qp">“德胜枣木烤鸭明火烤制，以枣木为燃料的烤鸭烤出来自带一股枣香味……每只烤鸭都是师傅在一旁现场片切的，每一块鸭肉都是连皮带肉。”</p><div class="qm"><b>点评</b>不愧是上过cctv的川菜店！雀蓝真的太好吃啦！ 2022-12-10 · <a href="https://www.dianping.com/discovery/900924344" target="_blank" rel="noopener">原文</a></div></div>
+    </article>
+    <article class="qcard">
+      <h3>三出山火锅<span>西区 · 川味火锅</span></h3>
+      <div class="qi"><p class="qp">“三出山真的人太多了，特意赶在十一点到，结果门口排队的人还是望不到头。实在没办法，找了黄牛才在十二点半成功吃上。认真吃完，怎么说呢，可能是期待值拉太高了，味道确实没戳中我。”</p><div class="qm"><b>公众号</b>《川味火锅：万象城西区的三出山》 2026-07-24 · <a href="http://mp.weixin.qq.com/s?__biz=MzkwMDc0NjY0NA==&mid=2247484116&idx=1&sn=202dbe238ce778cc83c46f68ff45b372" target="_blank" rel="noopener">原文</a></div></div>
+      <div class="qi"><p class="qp">“超级爱吃他们家的甜皮鸭，咸甜适中，根本不会腻。涮菜推荐千丝蟹柳、鲜椒牛肉、黄牛上脑。还有板前的位置，适合一二人食。”</p><div class="qm"><b>小红书</b>无锡首店！排队2小时也要吃的 2026-07-09 · <a href="http://www.rednote.com/discovery/item/6a4f5bb00000000021023579" target="_blank" rel="noopener">原文</a></div></div>
+    </article>
+    <article class="qcard">
+      <h3>寿司郎<span>沿湖 2 楼 · 回转寿司</span></h3>
+      <div class="qi"><p class="qp">“10:40准时到店，拿到了38号……大概11:15就顺利叫到我，算下来只排了25-30分钟。其余大多是10元、15元、20元一盘，一盘两枚。最后结账一共333元……人均一百六七十已经吃得很饱。”</p><div class="qm"><b>公众号</b>《带女儿打卡无锡寿司郎｜一顿被快乐填满的寿司午餐》 2026-03-01 · <a href="http://mp.weixin.qq.com/s?__biz=MzI2NDQ1NzQ3Mw==&mid=2247485200&idx=1&sn=0e5732bf44d64f5deb183f5ddab54e01" target="_blank" rel="noopener">原文</a></div></div>
+      <div class="qi"><p class="qp">“官方小程序上的预约名额已经排到了12月8日……均已呈现灰色「客满」状态。除了手机线上预约取号，还可以在门店取号，或当天手机排队等叫号。”</p><div class="qm"><b>公众号</b>《爆满！已预约到12月8日！（无锡博报）》 2025-11-11 · <a href="http://news.thmz.com/col58/2025-11-12/1438461.html" target="_blank" rel="noopener">原文</a></div></div>
+    </article>
+    <article class="qcard">
+      <h3>O'eat<span>西区街区 · 西餐</span></h3>
+      <div class="qi"><p class="qp">“无锡首店终于来了！替你们尝过了，真的很好吃！！辣奶油厚培根意面，我愿称它为全场最佳，酱汁浓稠挂满面条，培根厚实。法式千层火腿三明治，层次感很足，里面夹着火腿芝士，巨扎实。吮指香辣玉米，玉米奶香味真的巨足。氛围感很好，适合约会适合拍照，菜品也在线！”</p><div class="qm"><b>小红书</b>这家餐厅brunch界爱马仕，立省一大杯奶茶钱 2026-08-01 · <a href="http://www.rednote.com/discovery/item/6a6ddd3d0000000026034e18" target="_blank" rel="noopener">原文</a></div></div>
+    </article>
+    <article class="qcard">
+      <h3>隐松海鲜火锅·粤菜<span>东区临湖 6 号楼 · 粤式火锅</span></h3>
+      <div class="qi"><p class="qp">“金牌花胶鸡汤。汤底浓稠，花胶够软。没放太多味精，这点挺好。”</p><div class="qm"><b>携程</b>游客点评 YoYo_8D4A9K0X 2026-05-22 · <a href="https://you.ctrip.com/food/10/21378273.html" target="_blank" rel="noopener">原文</a></div></div>
+      <div class="qi"><p class="qp">“脆皮乳鸽真的绝了！皮超级脆，咬下去咔嚓咔嚓的，肉又嫩又多汁，撕开的时候汤汁都流出来了。我一个人吃完一整只都没问题！”</p><div class="qm"><b>携程</b>游客点评 YoYo_4U1F5A6C 2026-03-14 · <a href="https://you.ctrip.com/food/10/21378273.html" target="_blank" rel="noopener">原文</a></div></div>
+      <div class="qi"><p class="qp">“包间挺安静的，适合谈事。服务员一直在旁边候着，添茶换碟子都挺及时的。建议你们要是请客可以订这，记得提前打电话问问包间有没有低消哈。”</p><div class="qm"><b>携程</b>游客点评 YoYo_6W4F7E9D 2025-08-18 · <a href="https://you.ctrip.com/food/10/21378273.html" target="_blank" rel="noopener">原文</a></div></div>
+    </article>
+  </div>
+  <p class="picktip">为什么只有这 11 家：其余门店没有搜到能对上铺位的公开探店原文，不硬凑。原文里的照片受平台防盗链和版权限制，本页不内嵌，点每条后面的「原文」进平台看原图；卡片下方三个按钮也能直接搜到当日菜单与最新评价。</p>
 </section>
 
 <section>
@@ -333,11 +469,13 @@
   <div class="note">
     <b>怎么看这份攻略</b>
     <ul>
+      <li><b>标了「探店原话」的 11 家，是公众号、小红书、微博、大众点评公开文章的原文摘录</b>，每条都标了平台、篇名、日期和外链；摘录只做删节，省略处用「……」标出，不改写原句。</li>
+      <li><b>其余 72 家的「编辑点评」是本页编写的判断</b>，依据是品类、招牌菜、位置、人均和动线，不是平台原文；想看真实食客的完整评价与照片，点卡片下方对应按钮进站内看。</li>
       <li>楼层与铺位能查到具体编号的已逐条标出（如 L1-93、L172N、B1-5），查不到的写「铺位待核」，不臆造。</li>
       <li>每家卡片下方三个按钮：<b>高德</b>看位置、营业时间和环境照；<b>小红书</b>看探店笔记里的菜单实拍和出品；<b>点评</b>看评价与菜单（点评需登录账号）。外链都走平台站内搜索，店名变了也不会打不开。</li>
       <li>人均取自平台公开快照，商圈调价频繁，到店前建议再确认一次；自助、海鲜按时价浮动较大。</li>
       <li>湖景位不是每桌都有，热门店靠窗桌通常要提前订，节假日建议 1–2 天前订位。</li>
-      <li>本页本身可离线打开，但三个外链按钮需要联网；图片和菜单不在本页内嵌，避免占内存和图片失效。</li>
+      <li>本页本身可离线打开，但外链与「原文」需要联网；平台照片有防盗链且受版权限制，不内嵌，避免打开空白和转载风险。</li>
     </ul>
   </div>
 
@@ -447,6 +585,271 @@ const DATA = [
 {n:"一栗",z:"西区",loc:"B1",c:"烘焙甜品",p:null,d:"栗子、干果",t:["零食"],no:"买伴手礼顺手"}
 ];
 
+/* 编辑点评：本页自己写的判断，非平台原文 */
+const R = {
+"米桃·蠡湖山房":"湖景和包厢能同时拿住的本帮菜，松鼠桂鱼、海鲜乌米泡饭是安全牌；靠窗桌少，提前一天订，两人三菜一汤正好。",
+"溪荟·无锡宴":"请长辈吃无锡菜的首选，脆鳝、花雕醉虾够体面；包间有低消，点菜前先问清。",
+"雀蓝川菜":"外场独栋，日落那半小时的湖景值回票价；烤鸭配藤椒鲟龙鱼，川味不冲。",
+"隐松海鲜火锅·粤菜":"人均七百的高端粤式火锅，花胶鸡和乳鸽是主线；商务请客先确认包间低消再订。",
+"翌日食鱼·HoF buranchi":"白天来才好看，花艺寿喜锅适合拍照，金枪鱼布拉塔是冷菜里最出片的；晚市灯光弱一档。",
+"Moon向北日式料理":"万象城最值的一顿日料，鹅肝饭必点，蛋包饭给孩子；11 点开门就到，晚市五点半前进场不排队。",
+"金泰兰 KINGTHAIA":"泰餐里调味比较稳的一家，咖喱配米饭是首选；沿湖铺位，饭后能直接走到湖边。",
+"之外 Cheeway":"暖光小馆，牛肋条和洋芋油焖鸡适合两人分；周末有驻唱，想安静坐里侧。",
+"有山不远":"满屋绿植的森系西餐，晚上落地窗看灯火；金头鲷两吃值得点，鹅肝饭分量大，两人一份。",
+"王品台塑牛排":"套餐制的老牌牛排，流程完整、不用纠结点菜；纪念日、见家长这类场合不容易出错。",
+"牛排家 5US'PRIME":"干式熟成是卖点，牛排按克计价，点之前先问当日部位和价格。",
+"彼德西餐厅":"开了多年的家庭西餐，意面和披萨稳定；带孩子比新店省心。",
+"Wagas 沃歌斯":"工作日中午最快的一顿轻食，沙拉三明治出餐快；减脂期放心选。",
+"龙吟大江户":"日式正餐，刺身和天妇罗是主线，有包间；商务小聚合适，单点比套餐灵活。",
+"寿司郎":"无锡首家回转寿司，厚切三文鱼性价比高；饭点叫号久，下午两点后去最省时。",
+"NEED 创意韩国料理":"年轻人排队的韩餐，芝士辣炒鸡是主角，雪冰负责出片；17 点开餐，早到半小时。",
+"西塔老太太泥炉烤肉":"韩式泥炉，瘦肉和牛五花都腌过；四个人点三份肉加主食刚好，人均一百。",
+"炭围日式烧肉":"日式烧肉可以代烤，适合不会烤的人；和牛和厚切牛舌是重点，别一上来就点满。",
+"藏の炎烤·荷尔蒙烧肉酒场":"营业到晚的烧肉酒场，内脏串和拼盘适合配酒；想吃夜宵，这是东区少数选择。",
+"山川小町烤肉":"性价比路线，拼盘加冷面能吃饱；环境普通，胜在便宜。",
+"山葵炙·鲜葵烤肉":"现烤现吃，鳗鱼和浇汁肥牛是招牌；人均百元以内的烤肉选项。",
+"左庭右院鲜牛肉火锅":"潮汕牛肉锅，吊龙涮八秒就够；汤底清淡，带老人小孩都合适。",
+"捞王锅物料理":"胡椒猪肚鸡的汤是主角，先喝汤再涮菜；天冷时最合适，带娃也稳。",
+"云野菌夫松茸火锅":"菌菇季来最好，松茸汤清淡不油；口味重的人会觉得寡，适合陪长辈。",
+"山缓缓火锅":"锅底偏奶香的新派火锅，牛胸肉是必点；人均 140，两人点菜要克制。",
+"South 上青闽南火锅":"闽南风味锅底，胡椒黄鱼锅值得试一次；不嗜辣的人也能吃。",
+"七欣天":"以蟹为主，吃完加汤涮配菜；蟹按时价，点之前问清净重。",
+"太二酸菜鱼":"两人一锅刚好，酸菜鱼下饭；人均八十，工作日午市最划算。",
+"探鱼·鲜青椒爽麻烤鱼":"鲜青椒烤鱼麻而不燥，可加配菜；三四人聚餐比两人更合适。",
+"西贝莜面村":"上菜有沙漏，带孩子不用等；莜面配牛大骨是固定搭配，人均九十。",
+"绿茶餐厅":"人均六十的正餐下限，面包诱惑和烤鸡是必点；学生和家庭客最多。",
+"拾味烹鲜·台州小网海鲜":"台州家宴路线，沙蒜绿豆面和家烧白鲳是硬菜；人多点才划算，两人容易点贵。",
+"上井精致料理":"点单式日料自助，刺身和铁板烧都能续；胃口大回本快，吃不多就别来。",
+"多伦多海鲜自助":"老牌海鲜自助，品类全、补货勤；家庭聚餐图省事可以选，别指望精致。",
+"星伦多自助料理·涮烤一体":"涮烤一体，生蚝和刺身都在线；17 点开餐，晚餐场比午市值。",
+"合兴发茶冰室":"港式茶餐厅，菠萝油配丝袜奶茶是下午茶标准配置；碟头饭管饱，人均不高。",
+"太兴餐厅":"外场临街，烧味双拼加奶茶是老搭配；进出方便，不用进主楼绕。",
+"茴悦":"简餐西式，牛排饭和蒜香安格斯适合工作日午市；出餐快，不占时间。",
+"HABA 亲子西餐厅":"有儿童游乐区的亲子西餐厅，孩子有地方待；周末等位久，提前取号。",
+"食其家":"三分钟出餐，牛丼和咖喱饭不出错；赶时间、带娃、一个人吃都合适。",
+"池奈日式咖喱蛋包饭":"蛋包饭现做，等五分钟；炸猪排咖喱是标准款，B1 里最像正餐的快餐。",
+"米村拌饭":"石锅拌饭加免费续小菜，人均三十多能吃饱；B1 性价比选项。",
+"马记永兰州牛肉面":"面现拉、可免费加面；牛肉面配手抓羊肉是常规组合，午市排队但翻台快。",
+"无夕":"位置偏里，人少安静；想吃口热的又不想排队，往里走到底。",
+"和合淳":"B1 家常简餐，一饭一汤；没有惊喜，但不会踩雷。",
+"老韩煸鸡":"重口下饭，煸鸡配米饭；想吃辣又不想进正餐店时合适。",
+"新石器烤肉":"B1 烤肉，人均低、学生多；肉质对得起价格。",
+"豪客来牛排":"沙朗牛排配不限量沙拉吧，带孩子划算；牛排本身别期待太高。",
+"必胜客":"出餐稳定、儿童餐齐全；带娃逛街的保底选项，人均不到六十。",
+"面包新语":"早高峰出炉最全，香奶黑方和红豆包是常买款；下午品类会少。",
+"DQ 冰淇淋":"饭后顺手买的甜点，暴风雪是经典款；分量大，两人分一杯。",
+"满记甜品":"港式糖水，杨枝甘露和芒果班戟稳定；逛街中途歇脚合适。",
+"Grid Coffee":"浅烘豆子，咸奶萃和白脱拿铁是招牌；适合外带，座位不多。",
+"茉莉奶白":"茉莉奶白在无锡的主力店，招牌茉莉奶白最稳；线条小狗联名款今年 6 月已下线，去之前问一句。",
+"CHARLIETOWN 红茶公司":"无锡首店，缤纷饼干伯爵是爆款；先取号再去逛，回头再来拿。",
+"茶百道":"B1 地铁口顺路，焦糖饼干奶茶是季节款；赶时间时的茶饮选项。",
+"阿嬷手作":"现煮现摇，芋泥系列要等十五分钟起；不赶时间再排。",
+"松蒸 Chill Steam·蒸汽料理":"西区最值得专程的一家，海鲜现蒸，最后那锅粥是重点；按时价，四个人以上更划算。",
+"小大董烤鸭":"江苏首店，酥不腻烤鸭比传统烤鸭轻；饭点取号，鸭汤记得留肚子。",
+"三出山火锅":"无锡首店，牛油锅底配鲜切牛肉；新店排队，17 点前到最稳。",
+"东盛炭烤自助料理":"西区人气自助，炭烤加海鲜；想回本就多拿海鲜，别先吃碳水。",
+"黑明厦门菜":"跨层玻璃幕墙，视野是卖点；沙茶面和海蛎煎是厦门味道，适合换口味。",
+"阿萨中东料理":"无锡首店的中东菜，烤肉拼盘配鹰嘴豆泥；尝鲜可以，口味偏重。",
+"裕笼新南洋料理":"南洋咖喱和海南鸡，口味温和；带不吃辣的人来不会踩雷。",
+"Nick&Nicky's Family 妮琪泰式家庭料理":"江苏首店的泰式家庭料理，冬阴功和炒河粉是标准款；带孩子友好。",
+"大白俄":"西区少见的俄餐，红菜汤配烤肉；想换口味时的一个选项。",
+"金匠寿司":"街区日料，手握寿司和刺身为主；位置好找，适合逛街中途吃。",
+"欧记大排档":"啫啫煲加烧腊，宵夜属性强；营业到较晚，晚场人更多。",
+"水天堂 Aqua Oasis":"本地老牌的新店型，湖鲜和江南菜；请客比快餐体面，价格中等。",
+"O'eat":"白天咖啡晚上酒，轻食和早午餐；西区街区里坐得最舒服的一类店。",
+"sova 韩法餐桌":"江苏首店的韩法融合，套餐制；灯光暗适合约会，两人点套餐最省心。",
+"FRULI 芙力西餐厅":"街区临窗位，牛排和意面；西区吃西餐的常规选择。",
+"下酒":"小酒馆路线，下酒菜配精酿；八点后热闹，想聊天坐外面。",
+"茶芭蕾":"旗舰店座位多，鲜果茶和奶盖；逛西区歇脚不用抢座。",
+"椿芽鲜牛肉杭州拌川":"B1 排队王，牛肉拌川和片儿川出餐快；十一点半前到不用等。",
+"堡治汉堡":"现煎肉饼，等八分钟；西区 B1 想吃汉堡就这一家。",
+"De Coltelli 塔夏冰淇淋":"意式冰淇淋，口味每日轮换；饭后一支，两人分刚好。",
+"SOPU 颂璞料理面包厨房":"欧包可颂下午出炉最全；当早餐或当伴手礼都行。",
+"入口天物":"开业就在排队，烘焙加轻食；想买热门款早点去。",
+"@AIT COFFEE":"B1 咖啡角，手冲和拿铁；等人、逛累了歇一脚。",
+"盒马鲜生":"海鲜可代加工，B1 通道直达地铁；逛完西区在这里解决一顿最省事。",
+"金粒门":"现烤点心加零食，西区人流最猛；排队前先看清楚买什么。",
+"一栗":"栗子和干果，买伴手礼顺手；小份装适合带回家。"
+};
+
+/* 探店原话：公众号／小红书／微博／点评公开文章的原文摘录，含出处与日期 */
+const QUOTE = {
+"米桃·蠡湖山房": [
+{
+"p": "公众号",
+"src": "#一点儿也不饿#二刷无锡，五家特色美食推荐",
+"d": "2026-01-03",
+"q": "餐厅很舒适，服务也特别到位，可以赏着湖景吃无锡本帮菜。不能割舍的面筋、丰腴鲜甜的蟹粉、色香味俱全的响油鳝糊……还念念不忘汤汁清香的海鲜乌米泡饭。",
+"u": "http://mp.weixin.qq.com/s?__biz=MzI4OTE2MzAxMA==&mid=2656705529&idx=1&sn=e8200c769a173b057dda4156a57c076d",
+"sl": "《#一点儿也不饿#二刷无锡，五家特色美食推荐》"
+},
+{
+"p": "公众号",
+"src": "吃在无锡经开区-万象城｜带孩子在外吃什么？",
+"d": "2025-09-12",
+"q": "一家老小出去聚餐，首推米桃·蠡湖山房，重新装修后更显高端明亮。198元一例的松鼠桂鱼……大呼吃起来肉疼。可选择的菜品并不是很多。",
+"u": "http://mp.weixin.qq.com/s?__biz=MzIyNzE3ODYxNg==&mid=2651704947&idx=1&sn=b0a890a4b92c653d27438897c69b1806",
+"sl": "《吃在无锡经开区-万象城｜带孩子在外吃什么？》"
+}
+],
+"Moon向北日式料理": [
+{
+"p": "微博",
+"src": "@美食安利公司",
+"d": "2026-02-25",
+"q": "打卡了无锡万象城的向北，味道真的很在线。他们家鹅肝饭巨香，油脂香气超浓郁，每一口都超满足；地狱拉面也很绝。",
+"u": "https://m.weibo.cn/detail/5270332128627207",
+"sl": "@美食安利公司"
+},
+{
+"p": "公众号",
+"src": "Moon向北｜盛大开业全场88折",
+"d": "2026-02-11",
+"q": "招牌鹅肝饭浓郁醇厚，三文鱼甜虾波奇饭清新开胃。",
+"u": "http://mp.weixin.qq.com/s?__biz=MjM5OTIwMjc4OA==&mid=2650891773&idx=2&sn=4cc3c8b3f1713a5247716a6216b3b494",
+"sl": "《Moon向北｜盛大开业全场88折》"
+}
+],
+"松蒸 Chill Steam·蒸汽料理": [
+{
+"p": "U Blog",
+"src": "Doris在無錫",
+"d": "2026-09-15",
+"q": "店稍微有点藏，从星巴克对面的扶梯上二楼就能找到。最值得留肚子的还是最后那锅海鲜粥。",
+"u": "https://blog.ulifestyle.com.hk/article/doris/4457029/",
+"sl": "Doris在無錫"
+},
+{
+"p": "微博",
+"src": "@糖糖和胖秘（反面）",
+"d": "2026-10-27",
+"q": "大部分海鲜都是放盘子里蒸的，所以最后的粥就有点寡淡，没啥鲜味。一个个菜接着蒸，来不及吃就容易冷。",
+"u": "https://m.weibo.cn/status/5358843735310977",
+"sl": "@糖糖和胖秘（反面）"
+}
+],
+"之外 Cheeway": [
+{
+"p": "今日头条",
+"src": "无锡漂亮饭推荐",
+"d": "2026-08-22",
+"q": "之外Cheeway，是万象城人气很高的湖景融合小馆。大面积暖调灯光，窗边直面蠡湖，日落时段的窗边位常常需要提前预约。砂锅洋芋油焖鸡是桌桌必点，土豆炖得绵密软糯，鸡肉入味，微辣的汤汁拌米饭十分过瘾。",
+"u": "https://www.toutiao.com/article/7677200572226798124/",
+"sl": "《无锡漂亮饭推荐》"
+}
+],
+"有山不远": [
+{
+"p": "今日头条",
+"src": "无锡漂亮饭推荐",
+"d": "2026-08-22",
+"q": "同一片区的有山不远，走森系治愈路线，满屋绿植搭配原木装修，夜晚落地窗外城市灯火尽收眼底。金头鲷两吃很有特色，一部分做刺身品尝鱼肉清甜，剩下鱼骨加工成椒盐。烧椒牛肉鹅肝饭，鹅肝绵密，烧椒带来微微辣感。",
+"u": "https://www.toutiao.com/article/7677200572226798124/",
+"sl": "《无锡漂亮饭推荐》"
+}
+],
+"溪荟·无锡宴": [
+{
+"p": "公众号",
+"src": "万象寻味丨时令好味，冬日温暖上新~",
+"d": "2024-11-20",
+"q": "一张张餐桌错落分布在落地窗前，波光粼粼的湖景尽收眼底。餐厅设有大小不同的各色包厢，每个包厢都以无锡特色命名。梁溪脆鳝……每一块都外酥里嫩。溪荟选用的都是1.8斤的鲜活松叶蟹。",
+"u": "http://mp.weixin.qq.com/s?__biz=MzA3MjAxNzQzNw==&mid=2652234210&idx=3&sn=e83bd1c19c9397ad07b328d63562f119",
+"sl": "《万象寻味丨时令好味，冬日温暖上新~》"
+}
+],
+"雀蓝川菜": [
+{
+"p": "公众号",
+"src": "吃川菜嘛？这里的风景独好！",
+"d": "2019-09-08",
+"q": "整个餐厅以Tiffany蓝为主调……位于别墅二楼的雀蓝川菜，还设有特别的湖景席位。湖景席位不接受预订，讲究先到先得。",
+"u": "http://mp.weixin.qq.com/s?__biz=MzUzNDMyOTgxMg==&mid=2247483657&idx=1&sn=c86c91cb283acf6dac81c53929d55d04",
+"sl": "《吃川菜嘛？这里的风景独好！》"
+},
+{
+"p": "点评",
+"src": "不愧是上过cctv的川菜店！雀蓝真的太好吃啦！",
+"d": "2022-12-10",
+"q": "德胜枣木烤鸭明火烤制，以枣木为燃料的烤鸭烤出来自带一股枣香味……每只烤鸭都是师傅在一旁现场片切的，每一块鸭肉都是连皮带肉。",
+"u": "https://www.dianping.com/discovery/900924344",
+"sl": "《不愧是上过cctv的川菜店！雀蓝真的太好吃啦！》"
+}
+],
+"三出山火锅": [
+{
+"p": "公众号",
+"src": "川味火锅：万象城西区的三出山",
+"d": "2026-07-24",
+"q": "三出山真的人太多了，特意赶在十一点到，结果门口排队的人还是望不到头。实在没办法，找了黄牛才在十二点半成功吃上。认真吃完，怎么说呢，可能是期待值拉太高了，味道确实没戳中我。",
+"u": "http://mp.weixin.qq.com/s?__biz=MzkwMDc0NjY0NA==&mid=2247484116&idx=1&sn=202dbe238ce778cc83c46f68ff45b372",
+"sl": "《川味火锅：万象城西区的三出山》"
+},
+{
+"p": "小红书",
+"src": "无锡首店！排队2小时也要吃的",
+"d": "2026-07-09",
+"q": "超级爱吃他们家的甜皮鸭，咸甜适中，根本不会腻。涮菜推荐千丝蟹柳、鲜椒牛肉、黄牛上脑。还有板前的位置，适合一二人食。",
+"u": "http://www.rednote.com/discovery/item/6a4f5bb00000000021023579",
+"sl": "无锡首店！排队2小时也要吃的"
+}
+],
+"寿司郎": [
+{
+"p": "公众号",
+"src": "带女儿打卡无锡寿司郎｜一顿被快乐填满的寿司午餐",
+"d": "2026-03-01",
+"q": "10:40准时到店，拿到了38号……大概11:15就顺利叫到我，算下来只排了25-30分钟。其余大多是10元、15元、20元一盘，一盘两枚。最后结账一共333元……人均一百六七十已经吃得很饱。",
+"u": "http://mp.weixin.qq.com/s?__biz=MzI2NDQ1NzQ3Mw==&mid=2247485200&idx=1&sn=0e5732bf44d64f5deb183f5ddab54e01",
+"sl": "《带女儿打卡无锡寿司郎｜一顿被快乐填满的寿司午餐》"
+},
+{
+"p": "公众号",
+"src": "爆满！已预约到12月8日！（无锡博报）",
+"d": "2025-11-11",
+"q": "官方小程序上的预约名额已经排到了12月8日……均已呈现灰色「客满」状态。除了手机线上预约取号，还可以在门店取号，或当天手机排队等叫号。",
+"u": "http://news.thmz.com/col58/2025-11-12/1438461.html",
+"sl": "《爆满！已预约到12月8日！（无锡博报）》"
+}
+],
+"O'eat": [
+{
+"p": "小红书",
+"src": "这家餐厅brunch界爱马仕，立省一大杯奶茶钱",
+"d": "2026-08-01",
+"q": "无锡首店终于来了！替你们尝过了，真的很好吃！！辣奶油厚培根意面，我愿称它为全场最佳，酱汁浓稠挂满面条，培根厚实。法式千层火腿三明治，层次感很足，里面夹着火腿芝士，巨扎实。吮指香辣玉米，玉米奶香味真的巨足。氛围感很好，适合约会适合拍照，菜品也在线！",
+"u": "http://www.rednote.com/discovery/item/6a6ddd3d0000000026034e18",
+"sl": "这家餐厅brunch界爱马仕，立省一大杯奶茶钱"
+}
+],
+"隐松海鲜火锅·粤菜": [
+{
+"p": "携程",
+"src": "游客点评 YoYo_8D4A9K0X",
+"d": "2026-05-22",
+"q": "金牌花胶鸡汤。汤底浓稠，花胶够软。没放太多味精，这点挺好。",
+"u": "https://you.ctrip.com/food/10/21378273.html",
+"sl": "游客点评 YoYo_8D4A9K0X"
+},
+{
+"p": "携程",
+"src": "游客点评 YoYo_4U1F5A6C",
+"d": "2026-03-14",
+"q": "脆皮乳鸽真的绝了！皮超级脆，咬下去咔嚓咔嚓的，肉又嫩又多汁，撕开的时候汤汁都流出来了。我一个人吃完一整只都没问题！",
+"u": "https://you.ctrip.com/food/10/21378273.html",
+"sl": "游客点评 YoYo_4U1F5A6C"
+},
+{
+"p": "携程",
+"src": "游客点评 YoYo_6W4F7E9D",
+"d": "2025-08-18",
+"q": "包间挺安静的，适合谈事。服务员一直在旁边候着，添茶换碟子都挺及时的。建议你们要是请客可以订这，记得提前打电话问问包间有没有低消哈。",
+"u": "https://you.ctrip.com/food/10/21378273.html",
+"sl": "游客点评 YoYo_6W4F7E9D"
+}
+]
+};
+
 const CATS = ["江浙本帮","日料","韩餐","火锅","烧肉烧烤","川湘","西餐","粤港","异国","面饭快餐","烘焙甜品","茶饮咖啡","自助"];
 const state = {q:"", zone:"all", cat:"all"};
 
@@ -467,7 +870,7 @@ function render(){
     if(state.zone!=="all" && d.z!==state.zone) return false;
     if(state.cat!=="all" && d.c!==state.cat) return false;
     if(!q) return true;
-    return (d.n+" "+d.d+" "+d.c+" "+d.loc+" "+(d.no||"")).toLowerCase().includes(q);
+    return (d.n+" "+d.d+" "+d.c+" "+d.loc+" "+(d.no||"")+" "+(R[d.n]||"")+" "+(QUOTE[d.n]?QUOTE[d.n].map(x=>x.q+" "+x.src).join(" "):"")).toLowerCase().includes(q);
   });
   list.sort((a,b)=>{
     if(a.p===null && b.p===null) return 0;
@@ -485,7 +888,8 @@ function render(){
         ${d.t.map(t=>`<span class="tag ${t==="湖景"?"lake":(t==="热门"||t==="排队"?"gold":"")}">${t}</span>`).join("")}
         <span class="tag">${d.c}</span>
       </div>
-      ${d.no?`<div class="loc" style="font-size:12px;color:#6f6757">${d.no}</div>`:""}
+      <div class="ed"><b>编辑点评</b>${R[d.n]||d.no||""}</div>
+      ${QUOTE[d.n]?`<div class="quotes"><div class="qh">探店原话<i>原文摘录</i></div>`+QUOTE[d.n].map(x=>`<p class="qp">“${x.q}”</p><div class="qs">${x.p}${x.sl} ${x.d} · `+`<a href="${x.u}" target="_blank" rel="noopener">看原文</a></div>`).join("")+`</div>`:""}
       <div class="per">${perText(d.p)}</div>
       <div class="acts">
         <a class="b" href="${amapUrl(d.n)}" target="_blank" rel="noopener">高德 · 位置与环境照</a>
