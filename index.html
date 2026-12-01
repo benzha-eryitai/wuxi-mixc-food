@@ -3,498 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>无锡万象城 · 全区域美食攻略</title>
+<title>无锡万象城 · 美食地图</title>
+<meta name="description" content="无锡万象城 83 家餐厅，按场景分五类：值得专程来、第一次来必点、带娃和长辈、一个人吃、下午茶与咖啡。">
 <style>
-  :root{
-    --ink:#1b1f23; --ink2:#4a5259; --line:#e2ddd5; --paper:#fbf9f5;
-    --lake:#2f6f73; --lake-l:#e3efef; --terra:#b4552f;
-    --sand:#efe7d8; --gold:#a8813c; --white:#fff;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font-family:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",sans-serif;
-    line-height:1.6;font-size:15px;
-  }
-  .wrap{max-width:1080px;margin:0 auto;padding:0 18px 64px}
-  /* header */
-  header{padding:38px 0 18px;border-bottom:1px solid var(--line)}
-  .kicker{font-size:12px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
-  h1{margin:8px 0 6px;font-size:32px;line-height:1.25;letter-spacing:-.5px;font-weight:800}
-  h1 span{color:var(--lake)}
-  .sub{color:#4a5259;font-size:14px}
-  .chips-top{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-  .pill{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink2)}
-  .pill b{color:var(--ink);font-weight:700}
-  /* section */
-  section{margin-top:34px}
-  .h2{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
-  .h2 h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.2px}
-  .h2 small{color:var(--ink2);font-size:12.5px}
-  /* map */
-  .mapcard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:8px 8px 4px;overflow:hidden}
-  svg{display:block;width:100%;height:auto}
-  .zone{cursor:pointer}
-  .zone rect.zbody{transition:fill .18s,stroke .18s}
-  .zone:hover rect.zbody{fill:#f2ece1}
-  .zone.on rect.zbody{fill:var(--lake-l);stroke:var(--lake);stroke-width:2}
-  .zt{font-size:13px;font-weight:700;fill:var(--ink)}
-  .zs{font-size:11px;fill:var(--ink2)}
-  .cnt{font-size:11px;font-weight:700;fill:var(--lake)}
-  .water{fill:#d9e8e9}
-  .wlabel{fill:#4e8f93;font-size:12px;letter-spacing:.3em}
-  .legend{display:flex;gap:16px;flex-wrap:wrap;padding:8px 12px 10px;font-size:12px;color:var(--ink2)}
-  .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:1px}
-  /* filters */
-  .bar{position:sticky;top:0;z-index:9;background:rgba(251,249,245,.95);backdrop-filter:blur(8px);padding:12px 0;border-bottom:1px solid var(--line);margin-top:22px}
-  .searchrow{display:flex;gap:10px}
-  input[type=search]{
-    flex:1;border:1px solid var(--line);background:var(--white);border-radius:10px;
-    padding:11px 14px;font-size:14.5px;color:var(--ink);outline:none;font-family:inherit
-  }
-  input[type=search]:focus{border-color:var(--lake);box-shadow:0 0 0 3px rgba(47,111,115,.12)}
-  .frow{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;align-items:center}
-  .frow .lab{font-size:12px;color:var(--ink2);margin-right:2px}
-  button.chip{
-    border:1px solid var(--line);background:var(--white);color:var(--ink2);
-    border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s
-  }
-  button.chip:hover{border-color:#c9c0b2}
-  button.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-  /* cards */
-  .meta{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px;font-size:12.5px;color:var(--ink2)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px;margin-top:10px;align-items:stretch}
-  .card{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:15px 15px 14px;display:flex;flex-direction:column;gap:7px}
-  .cname{font-size:15.5px;font-weight:750;letter-spacing:-.2px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-  .rank{font-size:11px;color:#b9ae9c;font-weight:600;font-variant-numeric:tabular-nums}
-  .loc{font-size:12.5px;color:#3f474c}
-  .loc em{font-style:normal;color:var(--lake);font-weight:600}
-  .dish{font-size:13px;color:#2f363b}
-  .dish span{color:#9a917f}
-  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
-  .tag{font-size:11.5px;padding:2px 8px;border-radius:6px;background:#f4efe6;color:#7d7159}
-  .tag.lake{background:var(--lake-l);color:#255c60}
-  .tag.gold{background:#f7efdd;color:#8a6a24}
-  .per{font-size:12px;color:#4a5259;border-top:1px dashed var(--line);padding-top:7px;margin-top:auto}
-.cname a{color:inherit;text-decoration:none;border-bottom:1px dashed #c3bbaa}
-.cname a:hover{color:#b4552f;border-bottom-color:#b4552f}
-.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.acts a{font-size:11.5px;line-height:1;padding:7px 9px;border-radius:7px;border:1px solid var(--line);color:#46505a;text-decoration:none;background:#fbfaf7;white-space:nowrap}
-.acts a:hover{border-color:#b4552f;color:#b4552f;background:#fff}
-.acts a.b{background:#1d2a2e;color:#fff;border-color:#1d2a2e}
-.acts a.b:hover{background:#b4552f;border-color:#b4552f;color:#fff}
-  .per b{color:var(--ink);font-size:14px}
-  .empty{padding:40px 0;text-align:center;color:var(--ink2);font-size:14px;display:none}
-  /* routes */
-  .routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-  .route{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:16px}
-  .route h3{margin:0 0 6px;font-size:15px}
-  .route .t{font-size:12px;color:var(--gold);letter-spacing:.06em;margin-bottom:6px}
-  .route p{margin:0;font-size:13.5px;color:#3d4449}
-  .route p+p{margin-top:6px}
-  /* notes */
-  .note{background:#f6f2ea;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 16px;font-size:13px;color:#4d4638}
-  .note b{color:#3a3427}
-  .note ul{margin:6px 0 0;padding-left:18px}
-  .note li{margin:3px 0}
-  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:#756e5f}
-  details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-top:12px}
-  summary{cursor:pointer;padding:12px 0;font-size:14px;font-weight:700}
-  details ol{margin:0 0 14px;padding-left:20px;font-size:13.5px;color:#3d4449}
-  details li{margin:6px 0}
-  code{background:#f2ede3;border-radius:4px;padding:1px 5px;font-size:12.5px}
-  @media (max-width:640px){
-    h1{font-size:25px}
-    .wrap{padding:0 14px 48px}
-    .bar{padding:10px 0}
-    .grid{grid-template-columns:1fr}
-  }
-.pickwrap{margin-top:20px}
-.pickhead h2{font-size:17px;letter-spacing:.5px;margin:0 0 5px}
-.pickhead p{margin:0 0 4px;font-size:12.5px;color:#6f6757;line-height:1.6}
-.pickrow{margin-top:16px}
-.pickhd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:9px;border-left:3px solid #b4552f;padding-left:9px}
-.pickhd b{font-size:14.5px}
-.pickhd span{font-size:12px;color:#7a7161}
-.pickg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px}
-.pick{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e6dfd2;border-radius:10px;padding:11px 12px 10px;transition:.15s}
-.pick:hover{border-color:#b4552f;box-shadow:0 3px 10px rgba(29,42,46,.07)}
-.pick b{font-size:13.5px;display:block;line-height:1.35}
-.pick em{display:block;font-style:normal;font-size:11.8px;color:#655e50;margin-top:5px;line-height:1.55}
-.pick i{display:inline-block;font-style:normal;font-size:11.5px;color:#a8482a;margin-top:7px;font-variant-numeric:tabular-nums}
-.picktip{margin:16px 0 0;font-size:12.2px;color:#6f6757;line-height:1.7;background:#f7f4ee;border:1px dashed #e0d8c9;border-radius:9px;padding:10px 12px}
-@media(max-width:520px){.pickg{grid-template-columns:1fr 1fr}.pick em{font-size:11.2px}}
-.ed{margin-top:9px;font-size:12.3px;line-height:1.72;color:#3f474c}
-.ed b{display:inline-block;margin-right:5px;padding:1px 5px;border-radius:4px;background:#f3ece0;color:#8a5a2b;font-size:11px;font-weight:700;vertical-align:1px}
-  /* 探店原话 */
-  .quotes{margin-top:9px;border-left:3px solid #c9a86a;background:#fbf7ef;border-radius:0 8px 8px 0;padding:8px 10px}
-  .qh{font-size:11.5px;font-weight:700;color:#8a5a2b}
-  .qh i{font-style:normal;font-weight:400;color:#9a8f7d;margin-left:5px;font-size:10.5px}
-  .qp{margin:4px 0 0;font-size:12.3px;line-height:1.68;color:#3f474c}
-  .qs{margin-top:4px;font-size:10.8px;color:#8b8375}
-  .qs a{color:#2f6f73;text-decoration:none;border-bottom:1px solid #b9d3d3}
-  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:760px){.qgrid{grid-template-columns:1fr}}
-  .qcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
-  .qcard h3{margin:0 0 2px;font-size:15px;font-weight:800}
-  .qcard h3 span{font-weight:400;color:#8b8375;font-size:11.5px;margin-left:6px}
-  .qcard .qi{margin-top:9px;padding-top:9px;border-top:1px dashed #eee5d6}
-  .qcard .qi:first-of-type{border-top:0;padding-top:2px;margin-top:2px}
-  .qcard .qp{font-size:12.6px}
-  .qcard .qm{font-size:10.8px;color:#8b8375;margin-top:4px}
-  .qcard .qm b{color:#8a5a2b}
-  .qcard .qm a{color:#2f6f73;text-decoration:none;border-bottom:1px solid #b9d3d3}
-.pickhd .pc{margin-left:8px;font-style:normal;font-size:11px;color:#8b8375;font-weight:400}
+:root{--paper:#f7f4ec;--ink:#1d2226;--mute:#6f6a61;--line:#e3dccd;--gold:#a8763c;--lake:#2f7075;--card:#fffdf8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(247,244,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:700;font-size:15px;letter-spacing:.02em}
+.logo i{font-style:normal;color:var(--mute);font-weight:400;margin-left:8px;font-size:12.5px}
+.topnav{display:flex;gap:16px;font-size:13px;color:var(--mute)}
+.topnav a:hover{color:var(--ink)}
+.view{display:none}
+.view.on{display:block}
+.hero{padding:54px 0 26px}
+.kicker{font-size:12.5px;letter-spacing:.18em;color:var(--gold);margin:0 0 12px}
+.hero h1{font-size:clamp(40px,7.4vw,66px);line-height:1.04;margin:0 0 16px;letter-spacing:.02em;font-weight:800}
+.hero .sub{max-width:30em;color:var(--mute);font-size:15.5px;margin:0}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 18px}
+.catcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;min-height:198px;transition:.18s}
+.catcard:hover{border-color:#cdbfa6;transform:translateY(-2px);box-shadow:0 10px 24px rgba(60,45,20,.07)}
+.cc-top{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.cc-n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold);letter-spacing:.08em}
+.catcard h2{margin:10px 0 6px;font-size:22px;letter-spacing:.01em;font-weight:700}
+.catcard p{margin:0;color:var(--mute);font-size:13.5px}
+.catcard ul{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:#4a4a44;line-height:1.95}
+.catcard ul li::before{content:"·";color:var(--gold);margin-right:6px}
+.cc-go{margin-top:auto;padding-top:14px;font-size:13px;color:var(--gold)}
+.allentry{display:flex;flex-direction:column;gap:5px;background:#1d2226;color:#f6f1e6;border-radius:14px;padding:18px 20px;margin-bottom:6px}
+.allentry b{font-size:16px}
+.allentry span{font-size:13px;color:#c9c2b4}
+.foot{color:var(--mute);font-size:12px;margin:26px 0 44px}
+.chead{padding:32px 0 18px}
+.back{font-size:13px;color:var(--mute)}
+.back:hover{color:var(--ink)}
+.chead h1{font-size:clamp(28px,4.6vw,40px);margin:14px 0 10px;font-weight:800;line-height:1.15}
+.chead h1 em{font-style:normal;font-size:15px;font-weight:500;color:var(--mute);margin-left:10px}
+.chead p{margin:0;color:var(--mute);font-size:14.5px;max-width:34em}
+.chead .who{margin-top:8px;font-size:13px;color:var(--gold)}
+.slist{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:8px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 16px 13px;display:flex;flex-direction:column}
+.sc-top{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.sc-top h3{margin:0;font-size:17.5px;letter-spacing:.01em;line-height:1.35}
+.pr{font-size:12px;color:var(--gold);white-space:nowrap}
+.pr.off{color:#aaa396}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0 0;font-size:12px;color:var(--mute)}
+.meta .zn{color:var(--lake)}
+.meta .ct:before{content:"·";margin-right:8px;color:#c9c2b4}
+.sig{margin:10px 0 0;font-size:13.5px;line-height:1.65}
+.sig b{color:var(--gold);font-weight:600;margin-right:6px;font-size:12px}
+.edt{margin:8px 0 0;font-size:13.5px;color:#3a3f43;line-height:1.68}
+.qt{margin:10px 0 0;padding:9px 11px;background:#faf6ec;border-left:3px solid #d8c39a;border-radius:0 8px 8px 0}
+.qt p{margin:0;font-size:13px;line-height:1.66;color:#41464a}
+.qt cite{display:block;margin-top:4px;font-style:normal;font-size:11.5px;color:#8d867a;line-height:1.5}
+.qt cite a{color:var(--lake)}
+.tip{margin:9px 0 0;font-size:12.5px;color:#6f6a61;background:#f2eee3;border-radius:7px;padding:6px 9px}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts a{flex:1;text-align:center;font-size:12.5px;padding:7px 0;border:1px solid var(--line);border-radius:8px;color:#40464a;background:#fbf9f3}
+.acts a:hover{border-color:var(--gold);color:var(--gold)}
+.pager{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 46px}
+.pager a{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:6px 12px;color:#4a4a44;background:var(--card)}
+.pager a:hover{border-color:var(--gold);color:var(--gold)}
+.pager a i{font-style:normal;color:var(--mute);margin-left:6px;font-size:11.5px}
+.tools{margin:4px 0 16px}
+#sq{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px;color:var(--ink);outline:none;font-family:inherit}
+#sq:focus{border-color:#c9b68f}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{font-size:12.5px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 11px;color:#4f4a42;cursor:pointer;font-family:inherit}
+.chip.on{background:#1d2226;color:#f6f1e6;border-color:#1d2226}
+.chip s{text-decoration:none;color:#a9a294;margin-left:5px;font-size:11px}
+.chip.on s{color:#b9b2a4}
+.empty{color:var(--mute);font-size:14px;padding:26px 0}
+@media(max-width:820px){
+  .cats{grid-template-columns:1fr}
+  .slist{grid-template-columns:1fr}
+  .hero{padding:36px 0 20px}
+  .catcard{min-height:0}
+  .topnav{gap:12px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<header>
-  <div class="kicker">Wuxi MixC · Food Map</div>
-  <h1>无锡万象城 <span>全区域美食攻略</span></h1>
-  <div class="sub">东区 · 沿湖街区 · 西区，三片区域一次查清；11 家带公众号、小红书、微博、点评、携程的探店原文，其余带编辑点评；点分布图任意一片即可筛选。</div>
-  <div class="chips-top">
-    <span class="pill">收录 <b id="topN">0</b> 家</span>
-    <span class="pill">探店原话 <b>11</b> 家</span>
-    <span class="pill">湖景位 <b id="topL">0</b> 家</span>
-    <span class="pill">人均 ≤60 元 <b id="topC">0</b> 家</span>
-    <span class="pill">数据截至 <b>2026-12-01</b></span>
-  </div>
-</header>
-
-<section>
-  <div class="h2"><h2>区域分布</h2><small>东区（金石路88号）与西区（金石路188号）地面隔一条路，B1 经地铁通道连通</small></div>
-  <div class="mapcard">
-    <svg viewBox="0 0 960 440" role="img" aria-label="无锡万象城东区、沿湖街区、西区分布示意">
-      <defs>
-        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="6" stroke="#e6dfd2" stroke-width="2"/>
-        </pattern>
-      </defs>
-
-      <!-- water -->
-      <path class="water" d="M0,386 C180,372 300,404 470,392 C650,379 780,404 960,390 L960,440 L0,440 Z"/>
-      <text class="wlabel" x="806" y="424">蠡 湖</text>
-
-      <!-- west block -->
-      <g class="zone" data-zone="西区" id="z-west">
-        <rect class="zbody" x="34" y="54" width="286" height="300" rx="14" fill="#fff" stroke="#ded7ca" stroke-width="1.4"/>
-        <text class="zt" x="54" y="82">西区</text>
-        <text class="zs" x="54" y="101">金石路188号 · 2026年6月开业</text>
-        <rect x="54" y="116" width="112" height="212" rx="9" fill="#faf7f1" stroke="#e6dfd2"/>
-        <text class="zt" x="66" y="140">室内 B1–L4</text>
-        <text class="zs" x="66" y="158">B1 轻餐·零食·盒马</text>
-        <text class="zs" x="66" y="176">L2 烤鸭·自助</text>
-        <text class="zs" x="66" y="194">L3 中东·南洋·泰式</text>
-        <text class="zs" x="66" y="212">L4 火锅·韩法</text>
-        <rect x="178" y="116" width="122" height="120" rx="9" fill="#faf7f1" stroke="#e6dfd2"/>
-        <text class="zt" x="190" y="140">漫巷 · 街区</text>
-        <text class="zs" x="190" y="158">西餐·酒馆·茶饮</text>
-        <text class="zs" x="190" y="176">街区二楼：蒸汽海鲜</text>
-        <rect x="178" y="248" width="122" height="80" rx="9" fill="url(#hatch)" stroke="#e6dfd2"/>
-        <text class="zt" x="190" y="272">微丘广场</text>
-        <text class="zs" x="190" y="290">下沉广场·湖景座位</text>
-        <text class="cnt" x="54" y="344" id="c-west">— 家</text>
-      </g>
-
-      <!-- metro link -->
-      <g>
-        <line x1="326" y1="200" x2="612" y2="200" stroke="#c3b9a6" stroke-width="2" stroke-dasharray="7 6"/>
-        <circle cx="469" cy="200" r="5" fill="#fff" stroke="#a8813c" stroke-width="2"/>
-        <text class="zs" x="469" y="186" text-anchor="middle" style="font-weight:700;fill:#8a6a24">地铁4号线 · 大剧院站</text>
-        <text class="zs" x="469" y="220" text-anchor="middle">B1 通道串联东西区</text>
-      </g>
-
-      <!-- east block -->
-      <g class="zone" data-zone="东区" id="z-east">
-        <rect class="zbody" x="648" y="40" width="278" height="212" rx="14" fill="#fff" stroke="#ded7ca" stroke-width="1.4"/>
-        <text class="zt" x="666" y="68">东区</text>
-        <text class="zs" x="666" y="87">金石路88号 · 开业12年</text>
-        <rect x="666" y="100" width="118" height="132" rx="9" fill="#faf7f1" stroke="#e6dfd2"/>
-        <text class="zt" x="678" y="122">室内 B1–L4</text>
-        <text class="zs" x="678" y="140">B1 快餐·茶饮</text>
-        <text class="zs" x="678" y="158">L1–L2 正餐·日料</text>
-        <text class="zs" x="678" y="176">L3–L4 火锅·自助</text>
-        <rect x="792" y="100" width="116" height="132" rx="9" fill="#faf7f1" stroke="#e6dfd2"/>
-        <text class="zt" x="804" y="122">外场 1–6 号楼</text>
-        <text class="zs" x="804" y="140">临湖独栋</text>
-        <text class="zs" x="804" y="158">川菜·粤式火锅</text>
-        <text class="cnt" x="666" y="240" id="c-east">— 家</text>
-      </g>
-
-      <!-- lakefront strip -->
-      <g class="zone" data-zone="沿湖" id="z-lake">
-        <rect class="zbody" x="648" y="272" width="278" height="96" rx="14" fill="#fff" stroke="#ded7ca" stroke-width="1.4"/>
-        <text class="zt" x="666" y="298">沿湖街区 L15x–L19x</text>
-        <text class="zs" x="666" y="316">日料·湖景宴请·本帮·茶饮</text>
-        <text class="zs" x="666" y="334">二楼临窗位是看日落的最佳机位</text>
-        <text class="cnt" x="666" y="356" id="c-lake">— 家</text>
-      </g>
-    </svg>
-    <div class="legend">
-      <span><i class="dot" style="background:#faf7f1;border:1px solid #ded7ca"></i>室内主楼</span>
-      <span><i class="dot" style="background:#d9e8e9"></i>蠡湖水面</span>
-      <span><i class="dot" style="background:#e3efef;border:1px solid #2f6f73"></i>当前筛选</span>
-      <span>示意图按区域位置绘制，不代表精确铺位坐标</span>
-    </div>
-  </div>
-</section>
-
-<section class="pickwrap">
-  <div class="pickhead">
-    <h2>编辑精选 · 83 家全覆盖</h2>
-    <p>83 家全部进组，一家只归一组；组内先列有实地探店的，再按区域排。理由一句，人均为平台参考价，海鲜按时价走。</p>
-  </div>
-
-  <div class="pickrow">
-    <div class="pickhd"><b>值得专程来</b><span>湖景位、宴请桌，或别的商场吃不到</span><i class="pc">13 家</i></div>
-    <div class="pickg">
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20米桃"><b>米桃·蠡湖山房</b><em>平台4.8分，本帮菜里最稳的一家；湖景窗边位要提前订</em><i>人均121</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20溪荟"><b>溪荟·无锡宴</b><em>东区2楼，请长辈吃无锡菜的地方，有湖景包间</em><i>人均167</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20雀蓝"><b>雀蓝川菜</b><em>外场6号楼2层，日落时候的湖景位＋枣木烤鸭</em><i>人均99</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20松蒸"><b>松蒸 Chill Steam·蒸汽料理</b><em>西区街区2楼，蒸汽海鲜，2026年才开，整只海鲜现蒸</em><i>人均200</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20小大董"><b>小大董烤鸭</b><em>西区L2，烤鸭做得清爽，不像老派烤鸭那么油</em><i>人均150</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E7%BF%8C%E6%97%A5%E9%A3%9F%E9%B1%BC%C2%B7HoF%20buranchi"><b>翌日食鱼·HoF buranchi</b><em>沿湖街区 L182 铺；招牌 花艺寿喜锅、金枪鱼布拉塔沙拉</em><i>人均123</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%B9%8B%E5%A4%96%20Cheeway"><b>之外 Cheeway</b><em>沿湖街区；招牌 澳和直火牛肋条、砂锅洋芋油焖鸡</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%8B%BE%E5%91%B3%E7%83%B9%E9%B2%9C%C2%B7%E5%8F%B0%E5%B7%9E%E5%B0%8F%E7%BD%91%E6%B5%B7%E9%B2%9C"><b>拾味烹鲜·台州小网海鲜</b><em>沿湖 L2-23；招牌 沙蒜绿豆面、家烧大白鲳</em><i>人均129</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%9A%90%E6%9D%BE%E6%B5%B7%E9%B2%9C%E7%81%AB%E9%94%85%C2%B7%E7%B2%A4%E8%8F%9C"><b>隐松海鲜火锅·粤菜</b><em>临湖 6 号楼 1 楼 / L1-96；招牌 金牌花胶鸡、脆皮乳鸽</em><i>人均702</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E7%8E%8B%E5%93%81%E5%8F%B0%E5%A1%91%E7%89%9B%E6%8E%92"><b>王品台塑牛排</b><em>L1 层；招牌 台塑牛排套餐</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%B1%B1%E7%BC%93%E7%BC%93%E7%81%AB%E9%94%85"><b>山缓缓火锅</b><em>招牌 奶香牛胸肉</em><i>人均140</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%9C%89%E5%B1%B1%E4%B8%8D%E8%BF%9C"><b>有山不远</b><em>西区 L4；招牌 金头鲷两吃、烧椒牛肉鹅肝饭</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%BB%91%E6%98%8E%E5%8E%A6%E9%97%A8%E8%8F%9C"><b>黑明厦门菜</b><em>3–4 层「城市之眼」跨层；招牌 沙茶面、海蛎煎</em></a>
-    </div>
-  </div>
-
-  <div class="pickrow">
-    <div class="pickhd"><b>第一次来必点</b><span>各家的招牌，点了不踩空</span><i class="pc">32 家</i></div>
-    <div class="pickg">
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20Moon向北"><b>Moon向北日式料理</b><em>鹅肝饭是招牌，蛋包饭划开有蛋液瀑布</em><i>人均108</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20寿司郎"><b>寿司郎</b><em>无锡首家回转寿司，想吃多少拿多少</em><i>人均80</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20三出山"><b>三出山火锅</b><em>西区L4，锅底有记忆点，适合冬天</em><i>人均130</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%87%91%E6%B3%B0%E5%85%B0%20KINGTHAIA"><b>金泰兰 KINGTHAIA</b><em>L189N / L190N；招牌 泰式咖喱、冬阴功</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E7%89%9B%E6%8E%92%E5%AE%B6%205US%27PRIME"><b>牛排家 5US'PRIME</b><em>L1-93；招牌 干式熟成牛排</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%BD%BC%E5%BE%B7%E8%A5%BF%E9%A4%90%E5%8E%85"><b>彼德西餐厅</b><em>L1-48；招牌 意面、披萨</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20Wagas%20%E6%B2%83%E6%AD%8C%E6%96%AF"><b>Wagas 沃歌斯</b><em>L1-48；招牌 沙拉、三明治</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%BE%99%E5%90%9F%E5%A4%A7%E6%B1%9F%E6%88%B7"><b>龙吟大江户</b><em>L2-24；招牌 刺身、寿司</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20NEED%20%E5%88%9B%E6%84%8F%E9%9F%A9%E5%9B%BD%E6%96%99%E7%90%86"><b>NEED 创意韩国料理</b><em>L1-78；招牌 马苏里拉芝士辣炒鸡、蜂蜜无花果雪冰</em><i>人均103</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%A5%BF%E5%A1%94%E8%80%81%E5%A4%AA%E5%A4%AA%E6%B3%A5%E7%82%89%E7%83%A4%E8%82%89"><b>西塔老太太泥炉烤肉</b><em>4 层；招牌 老太太特色瘦牛、特味牛五花</em><i>人均100</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E7%82%AD%E5%9B%B4%E6%97%A5%E5%BC%8F%E7%83%A7%E8%82%89"><b>炭围日式烧肉</b><em>F1；招牌 和牛、厚切牛舌</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%97%8F%E3%81%AE%E7%82%8E%E7%83%A4%C2%B7%E8%8D%B7%E5%B0%94%E8%92%99%E7%83%A7%E8%82%89%E9%85%92%E5%9C%BA"><b>藏の炎烤·荷尔蒙烧肉酒场</b><em>L1-61、62；招牌 内脏串、烧肉拼盘</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%B1%B1%E5%B7%9D%E5%B0%8F%E7%94%BA%E7%83%A4%E8%82%89"><b>山川小町烤肉</b><em>L1 层；招牌 烧肉拼盘、冷面</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%B1%B1%E8%91%B5%E7%82%99%C2%B7%E9%B2%9C%E8%91%B5%E7%83%A4%E8%82%89"><b>山葵炙·鲜葵烤肉</b><em>招牌 炙烤 WASABI 鳗鱼、浇汁肥牛</em><i>人均97</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%B7%A6%E5%BA%AD%E5%8F%B3%E9%99%A2%E9%B2%9C%E7%89%9B%E8%82%89%E7%81%AB%E9%94%85"><b>左庭右院鲜牛肉火锅</b><em>L4-5；招牌 鲜切吊龙、手打牛肉丸</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%8D%9E%E7%8E%8B%E9%94%85%E7%89%A9%E6%96%99%E7%90%86"><b>捞王锅物料理</b><em>L1-93 / 95；招牌 胡椒猪肚鸡</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%BA%91%E9%87%8E%E8%8F%8C%E5%A4%AB%E6%9D%BE%E8%8C%B8%E7%81%AB%E9%94%85"><b>云野菌夫松茸火锅</b><em>L1-59 / 60；招牌 松茸菌汤、野生菌拼盘</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20South%20%E4%B8%8A%E9%9D%92%E9%97%BD%E5%8D%97%E7%81%AB%E9%94%85"><b>South 上青闽南火锅</b><em>招牌 鲜切吊龙、胡椒黄鱼锅</em><i>人均138</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%B8%83%E6%AC%A3%E5%A4%A9"><b>七欣天</b><em>招牌 香辣蟹、海鲜锅</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%A4%AA%E4%BA%8C%E9%85%B8%E8%8F%9C%E9%B1%BC"><b>太二酸菜鱼</b><em>L3-33-2；招牌 老坛子酸菜鱼、脆椒小皮蛋</em><i>人均81</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%8E%A2%E9%B1%BC%C2%B7%E9%B2%9C%E9%9D%92%E6%A4%92%E7%88%BD%E9%BA%BB%E7%83%A4%E9%B1%BC"><b>探鱼·鲜青椒爽麻烤鱼</b><em>L3-31；招牌 鲜青椒烤鱼</em><i>人均90</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%8C%B4%E6%82%A6"><b>茴悦</b><em>招牌 经典谷饲牛排饭、蒜香安格斯牛肉</em><i>人均102</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%96%B0%E7%9F%B3%E5%99%A8%E7%83%A4%E8%82%89"><b>新石器烤肉</b><em>B1 层；招牌 烤肉套餐</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%98%BF%E8%90%A8%E4%B8%AD%E4%B8%9C%E6%96%99%E7%90%86"><b>阿萨中东料理</b><em>L3；招牌 烤肉拼盘、鹰嘴豆泥</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%A3%95%E7%AC%BC%E6%96%B0%E5%8D%97%E6%B4%8B%E6%96%99%E7%90%86"><b>裕笼新南洋料理</b><em>3–4 层跨层区；招牌 南洋咖喱、海南鸡</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%A4%A7%E7%99%BD%E4%BF%84"><b>大白俄</b><em>街区；招牌 红菜汤、俄式烤肉</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%87%91%E5%8C%A0%E5%AF%BF%E5%8F%B8"><b>金匠寿司</b><em>街区；招牌 手握寿司、刺身</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%B0%B4%E5%A4%A9%E5%A0%82%20Aqua%20Oasis"><b>水天堂 Aqua Oasis</b><em>L3；招牌 湖鲜、江南菜</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20O%27eat"><b>O'eat</b><em>街区；招牌 轻食、早午餐</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20sova%20%E9%9F%A9%E6%B3%95%E9%A4%90%E6%A1%8C"><b>sova 韩法餐桌</b><em>街区；招牌 韩法融合套餐</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20FRULI%20%E8%8A%99%E5%8A%9B%E8%A5%BF%E9%A4%90%E5%8E%85"><b>FRULI 芙力西餐厅</b><em>街区；招牌 牛排、意面</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%B8%8B%E9%85%92"><b>下酒</b><em>街区；招牌 下酒菜、精酿</em></a>
-    </div>
-  </div>
-
-  <div class="pickrow">
-    <div class="pickhd"><b>带娃和长辈</b><span>不辣、不用抢位，老人小孩都吃得下</span><i class="pc">14 家</i></div>
-    <div class="pickg">
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20西贝"><b>西贝莜面村</b><em>东区，有儿童餐，出餐快不折腾</em><i>人均90</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20绿茶"><b>绿茶餐厅</b><em>L2-25，便宜大碗，口味偏江南，长辈吃得惯</em><i>人均58</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20多伦多"><b>多伦多海鲜自助</b><em>2F，自助不用挑菜，小孩自己拿</em><i>人均150</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20合兴发"><b>合兴发茶冰室</b><em>L3，港式茶餐厅，饭面粥都有，不辣</em><i>人均60</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20盒马"><b>盒马鲜生</b><em>西区B1，逛完直接加工现吃，最省事</em><i>人均50</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%B8%8A%E4%BA%95%E7%B2%BE%E8%87%B4%E6%96%99%E7%90%86"><b>上井精致料理</b><em>1-83 / 84；招牌 刺身、铁板烧自助</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%98%9F%E4%BC%A6%E5%A4%9A%E8%87%AA%E5%8A%A9%E6%96%99%E7%90%86%C2%B7%E6%B6%AE%E7%83%A4%E4%B8%80%E4%BD%93"><b>星伦多自助料理·涮烤一体</b><em>招牌 刺身、生蚝</em><i>人均98</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%A4%AA%E5%85%B4%E9%A4%90%E5%8E%85"><b>太兴餐厅</b><em>外场 1 层；招牌 烧味双拼、奶茶</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20HABA%20%E4%BA%B2%E5%AD%90%E8%A5%BF%E9%A4%90%E5%8E%85"><b>HABA 亲子西餐厅</b><em>2 楼；招牌 儿童套餐、意面</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%B1%AA%E5%AE%A2%E6%9D%A5%E7%89%9B%E6%8E%92"><b>豪客来牛排</b><em>LG1-45；招牌 沙朗牛排、自助沙拉吧</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%BF%85%E8%83%9C%E5%AE%A2"><b>必胜客</b><em>L1-86；招牌 超级至尊比萨、榴莲比萨</em><i>人均57</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%B8%9C%E7%9B%9B%E7%82%AD%E7%83%A4%E8%87%AA%E5%8A%A9%E6%96%99%E7%90%86"><b>东盛炭烤自助料理</b><em>L2；招牌 炭烤自助、海鲜</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20Nick%26Nicky%27s%20Family%20%E5%A6%AE%E7%90%AA%E6%B3%B0%E5%BC%8F%E5%AE%B6%E5%BA%AD%E6%96%99%E7%90%86"><b>Nick&Nicky's Family 妮琪泰式家庭料理</b><em>L3；招牌 冬阴功、泰式炒河粉</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%AC%A7%E8%AE%B0%E5%A4%A7%E6%8E%92%E6%A1%A3"><b>欧记大排档</b><em>街区；招牌 啫啫煲、烧腊</em></a>
-    </div>
-  </div>
-
-  <div class="pickrow">
-    <div class="pickhd"><b>一个人吃</b><span>出餐快、单价低，一个人也不尴尬</span><i class="pc">9 家</i></div>
-    <div class="pickg">
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20食其家"><b>食其家</b><em>B1-5，牛肉饭，最不挑时间</em><i>人均30</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20池奈"><b>池奈日式咖喱蛋包饭</b><em>B1-7，一份咖喱蛋包饭搞定一顿</em><i>人均40</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20米村拌饭"><b>米村拌饭</b><em>B1，石锅拌饭，小菜免费续</em><i>人均35</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%A9%AC%E8%AE%B0%E6%B0%B8%E5%85%B0%E5%B7%9E%E7%89%9B%E8%82%89%E9%9D%A2"><b>马记永兰州牛肉面</b><em>LG1-54-1；招牌 牛肉面、手抓羊肉</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%97%A0%E5%A4%95"><b>无夕</b><em>B1-3；招牌 简餐、面食</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%92%8C%E5%90%88%E6%B7%B3"><b>和合淳</b><em>B1-58；招牌 家常简餐</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%80%81%E9%9F%A9%E7%85%B8%E9%B8%A1"><b>老韩煸鸡</b><em>B1 D9；招牌 煸鸡、米饭套餐</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E6%A4%BF%E8%8A%BD%E9%B2%9C%E7%89%9B%E8%82%89%E6%9D%AD%E5%B7%9E%E6%8B%8C%E5%B7%9D"><b>椿芽鲜牛肉杭州拌川</b><em>B1；招牌 牛肉拌川、片儿川</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%A0%A1%E6%B2%BB%E6%B1%89%E5%A0%A1"><b>堡治汉堡</b><em>B1；招牌 牛肉堡、薯条</em></a>
-    </div>
-  </div>
-
-  <div class="pickrow">
-    <div class="pickhd"><b>下午茶与咖啡</b><span>逛累了坐下来的地方</span><i class="pc">15 家</i></div>
-    <div class="pickg">
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20满记甜品"><b>满记甜品</b><em>东区，港式糖水，坐得久</em><i>人均30</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20Grid%20Coffee"><b>Grid Coffee</b><em>东区，出品稳定，有座位</em><i>人均33</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20茉莉奶白"><b>茉莉奶白</b><em>L152A，线条小狗联名饼干奶茶的出处（联名款今年6月已下线）</em><i>人均20</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20塔夏"><b>De Coltelli 塔夏冰淇淋</b><em>西区B1，意式冰淇淋，口味多</em><i>人均30</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=无锡万象城%20SOPU"><b>SOPU 颂璞料理面包厨房</b><em>西区B1，现烤面包，下午出炉</em><i>人均40</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%9D%A2%E5%8C%85%E6%96%B0%E8%AF%AD"><b>面包新语</b><em>招牌 香奶黑方、红豆包</em><i>人均22</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20DQ%20%E5%86%B0%E6%B7%87%E6%B7%8B"><b>DQ 冰淇淋</b><em>招牌 奥利奥暴风雪</em><i>人均19</i></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20CHARLIETOWN%20%E7%BA%A2%E8%8C%B6%E5%85%AC%E5%8F%B8"><b>CHARLIETOWN 红茶公司</b><em>L153N；招牌 缤纷饼干伯爵、锡兰奶茶</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%8C%B6%E7%99%BE%E9%81%93"><b>茶百道</b><em>B1 层；招牌 焦糖饼干奶茶、杨枝甘露</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%98%BF%E5%AC%B7%E6%89%8B%E4%BD%9C"><b>阿嬷手作</b><em>东区；招牌 手作奶茶、芋泥系列</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E8%8C%B6%E8%8A%AD%E8%95%BE"><b>茶芭蕾</b><em>街区；招牌 鲜果茶、奶盖</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E5%85%A5%E5%8F%A3%E5%A4%A9%E7%89%A9"><b>入口天物</b><em>B1；招牌 烘焙、轻食</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%40AIT%20COFFEE"><b>@AIT COFFEE</b><em>B1；招牌 手冲、拿铁</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E9%87%91%E7%B2%92%E9%97%A8"><b>金粒门</b><em>B1；招牌 现烤点心、零食</em></a>
-      <a class="pick" href="https://www.amap.com/search?query=%E6%97%A0%E9%94%A1%E4%B8%87%E8%B1%A1%E5%9F%8E%20%E4%B8%80%E6%A0%97"><b>一栗</b><em>B1；招牌 栗子、干果</em></a>
-    </div>
-  </div>
-</section>
-
-<div class="bar">
-  <div class="searchrow">
-    <input type="search" id="q" placeholder="搜店名或招牌菜，如：鹅肝饭 / 烤鸭 / 寿司">
-  </div>
-  <div class="frow" id="zonebar">
-    <span class="lab">区域</span>
-    <button class="chip on" data-zone="all">全部</button>
-    <button class="chip" data-zone="东区">东区</button>
-    <button class="chip" data-zone="沿湖">沿湖街区</button>
-    <button class="chip" data-zone="西区">西区</button>
-  </div>
-  <div class="frow" id="catbar"><span class="lab">品类</span></div>
-</div>
-
-<section style="margin-top:14px">
-  <div class="meta"><span id="count">共 0 家</span><span id="hint">11 家带「探店原话」（公众号／小红书／微博／点评／携程原文），其余为编辑点评</span></div>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty">没有匹配的店，换个关键词试试（如「火锅」「湖景」「寿司」）。</div>
-</section>
-
-<section id="quotes-sec">
-  <div class="h2"><h2>真实探店摘录 · 11 家 19 条</h2><small>公众号、小红书、微博、点评、携程公开文章的原文，逐条标出处与日期；省略处用「……」</small></div>
-  <div class="qgrid">
-    <article class="qcard">
-      <h3>米桃·蠡湖山房<span>沿湖街区 · 江浙本帮</span></h3>
-      <div class="qi"><p class="qp">“餐厅很舒适，服务也特别到位，可以赏着湖景吃无锡本帮菜。不能割舍的面筋、丰腴鲜甜的蟹粉、色香味俱全的响油鳝糊……还念念不忘汤汁清香的海鲜乌米泡饭。”</p><div class="qm"><b>公众号</b>《#一点儿也不饿#二刷无锡，五家特色美食推荐》 2026-01-03 · <a href="http://mp.weixin.qq.com/s?__biz=MzI4OTE2MzAxMA==&mid=2656705529&idx=1&sn=e8200c769a173b057dda4156a57c076d" target="_blank" rel="noopener">原文</a></div></div>
-      <div class="qi"><p class="qp">“一家老小出去聚餐，首推米桃·蠡湖山房，重新装修后更显高端明亮。198元一例的松鼠桂鱼……大呼吃起来肉疼。可选择的菜品并不是很多。”</p><div class="qm"><b>公众号</b>《吃在无锡经开区-万象城｜带孩子在外吃什么？》 2025-09-12 · <a href="http://mp.weixin.qq.com/s?__biz=MzIyNzE3ODYxNg==&mid=2651704947&idx=1&sn=b0a890a4b92c653d27438897c69b1806" target="_blank" rel="noopener">原文</a></div></div>
-    </article>
-    <article class="qcard">
-      <h3>Moon向北日式料理<span>沿湖街区 · 日料</span></h3>
-      <div class="qi"><p class="qp">“打卡了无锡万象城的向北，味道真的很在线。他们家鹅肝饭巨香，油脂香气超浓郁，每一口都超满足；地狱拉面也很绝。”</p><div class="qm"><b>微博</b>@美食安利公司 2026-02-25 · <a href="https://m.weibo.cn/detail/5270332128627207" target="_blank" rel="noopener">原文</a></div></div>
-      <div class="qi"><p class="qp">“招牌鹅肝饭浓郁醇厚，三文鱼甜虾波奇饭清新开胃。”</p><div class="qm"><b>公众号</b>《Moon向北｜盛大开业全场88折》 2026-02-11 · <a href="http://mp.weixin.qq.com/s?__biz=MjM5OTIwMjc4OA==&mid=2650891773&idx=2&sn=4cc3c8b3f1713a5247716a6216b3b494" target="_blank" rel="noopener">原文</a></div></div>
-    </article>
-    <article class="qcard">
-      <h3>松蒸 Chill Steam·蒸汽料理<span>西区街区 · 蒸汽海鲜</span></h3>
-      <div class="qi"><p class="qp">“店稍微有点藏，从星巴克对面的扶梯上二楼就能找到。最值得留肚子的还是最后那锅海鲜粥。”</p><div class="qm"><b>U Blog</b>Doris在無錫 2026-09-15 · <a href="https://blog.ulifestyle.com.hk/article/doris/4457029/" target="_blank" rel="noopener">原文</a></div></div>
-      <div class="qi"><p class="qp">“大部分海鲜都是放盘子里蒸的，所以最后的粥就有点寡淡，没啥鲜味。一个个菜接着蒸，来不及吃就容易冷。”</p><div class="qm"><b>微博</b>@糖糖和胖秘（反面） 2026-10-27 · <a href="https://m.weibo.cn/status/5358843735310977" target="_blank" rel="noopener">原文</a></div></div>
-    </article>
-    <article class="qcard">
-      <h3>之外 Cheeway<span>沿湖街区 · 融合菜</span></h3>
-      <div class="qi"><p class="qp">“之外Cheeway，是万象城人气很高的湖景融合小馆。大面积暖调灯光，窗边直面蠡湖，日落时段的窗边位常常需要提前预约。砂锅洋芋油焖鸡是桌桌必点，土豆炖得绵密软糯，鸡肉入味，微辣的汤汁拌米饭十分过瘾。”</p><div class="qm"><b>今日头条</b>无锡漂亮饭推荐 2026-08-22 · <a href="https://www.toutiao.com/article/7677200572226798124/" target="_blank" rel="noopener">原文</a></div></div>
-    </article>
-    <article class="qcard">
-      <h3>有山不远<span>万象城三期 · 森系融合</span></h3>
-      <div class="qi"><p class="qp">“同一片区的有山不远，走森系治愈路线，满屋绿植搭配原木装修，夜晚落地窗外城市灯火尽收眼底。金头鲷两吃很有特色，一部分做刺身品尝鱼肉清甜，剩下鱼骨加工成椒盐。烧椒牛肉鹅肝饭，鹅肝绵密，烧椒带来微微辣感。”</p><div class="qm"><b>今日头条</b>无锡漂亮饭推荐 2026-08-22 · <a href="https://www.toutiao.com/article/7677200572226798124/" target="_blank" rel="noopener">原文</a></div></div>
-    </article>
-    <article class="qcard">
-      <h3>溪荟·无锡宴<span>东区 2 楼 · 本帮宴请</span></h3>
-      <div class="qi"><p class="qp">“一张张餐桌错落分布在落地窗前，波光粼粼的湖景尽收眼底。餐厅设有大小不同的各色包厢，每个包厢都以无锡特色命名。梁溪脆鳝……每一块都外酥里嫩。溪荟选用的都是1.8斤的鲜活松叶蟹。”</p><div class="qm"><b>公众号</b>《万象寻味丨时令好味，冬日温暖上新~》 2024-11-20 · <a href="http://mp.weixin.qq.com/s?__biz=MzA3MjAxNzQzNw==&mid=2652234210&idx=3&sn=e83bd1c19c9397ad07b328d63562f119" target="_blank" rel="noopener">原文</a></div></div>
-    </article>
-    <article class="qcard">
-      <h3>雀蓝川菜<span>外场 6 号楼 2 层 · 川菜</span></h3>
-      <div class="qi"><p class="qp">“整个餐厅以Tiffany蓝为主调……位于别墅二楼的雀蓝川菜，还设有特别的湖景席位。湖景席位不接受预订，讲究先到先得。”</p><div class="qm"><b>公众号</b>《吃川菜嘛？这里的风景独好！》 2019-09-08 · <a href="http://mp.weixin.qq.com/s?__biz=MzUzNDMyOTgxMg==&mid=2247483657&idx=1&sn=c86c91cb283acf6dac81c53929d55d04" target="_blank" rel="noopener">原文</a></div></div>
-      <div class="qi"><p class="qp">“德胜枣木烤鸭明火烤制，以枣木为燃料的烤鸭烤出来自带一股枣香味……每只烤鸭都是师傅在一旁现场片切的，每一块鸭肉都是连皮带肉。”</p><div class="qm"><b>点评</b>不愧是上过cctv的川菜店！雀蓝真的太好吃啦！ 2022-12-10 · <a href="https://www.dianping.com/discovery/900924344" target="_blank" rel="noopener">原文</a></div></div>
-    </article>
-    <article class="qcard">
-      <h3>三出山火锅<span>西区 · 川味火锅</span></h3>
-      <div class="qi"><p class="qp">“三出山真的人太多了，特意赶在十一点到，结果门口排队的人还是望不到头。实在没办法，找了黄牛才在十二点半成功吃上。认真吃完，怎么说呢，可能是期待值拉太高了，味道确实没戳中我。”</p><div class="qm"><b>公众号</b>《川味火锅：万象城西区的三出山》 2026-07-24 · <a href="http://mp.weixin.qq.com/s?__biz=MzkwMDc0NjY0NA==&mid=2247484116&idx=1&sn=202dbe238ce778cc83c46f68ff45b372" target="_blank" rel="noopener">原文</a></div></div>
-      <div class="qi"><p class="qp">“超级爱吃他们家的甜皮鸭，咸甜适中，根本不会腻。涮菜推荐千丝蟹柳、鲜椒牛肉、黄牛上脑。还有板前的位置，适合一二人食。”</p><div class="qm"><b>小红书</b>无锡首店！排队2小时也要吃的 2026-07-09 · <a href="http://www.rednote.com/discovery/item/6a4f5bb00000000021023579" target="_blank" rel="noopener">原文</a></div></div>
-    </article>
-    <article class="qcard">
-      <h3>寿司郎<span>沿湖 2 楼 · 回转寿司</span></h3>
-      <div class="qi"><p class="qp">“10:40准时到店，拿到了38号……大概11:15就顺利叫到我，算下来只排了25-30分钟。其余大多是10元、15元、20元一盘，一盘两枚。最后结账一共333元……人均一百六七十已经吃得很饱。”</p><div class="qm"><b>公众号</b>《带女儿打卡无锡寿司郎｜一顿被快乐填满的寿司午餐》 2026-03-01 · <a href="http://mp.weixin.qq.com/s?__biz=MzI2NDQ1NzQ3Mw==&mid=2247485200&idx=1&sn=0e5732bf44d64f5deb183f5ddab54e01" target="_blank" rel="noopener">原文</a></div></div>
-      <div class="qi"><p class="qp">“官方小程序上的预约名额已经排到了12月8日……均已呈现灰色「客满」状态。除了手机线上预约取号，还可以在门店取号，或当天手机排队等叫号。”</p><div class="qm"><b>公众号</b>《爆满！已预约到12月8日！（无锡博报）》 2025-11-11 · <a href="http://news.thmz.com/col58/2025-11-12/1438461.html" target="_blank" rel="noopener">原文</a></div></div>
-    </article>
-    <article class="qcard">
-      <h3>O'eat<span>西区街区 · 西餐</span></h3>
-      <div class="qi"><p class="qp">“无锡首店终于来了！替你们尝过了，真的很好吃！！辣奶油厚培根意面，我愿称它为全场最佳，酱汁浓稠挂满面条，培根厚实。法式千层火腿三明治，层次感很足，里面夹着火腿芝士，巨扎实。吮指香辣玉米，玉米奶香味真的巨足。氛围感很好，适合约会适合拍照，菜品也在线！”</p><div class="qm"><b>小红书</b>这家餐厅brunch界爱马仕，立省一大杯奶茶钱 2026-08-01 · <a href="http://www.rednote.com/discovery/item/6a6ddd3d0000000026034e18" target="_blank" rel="noopener">原文</a></div></div>
-    </article>
-    <article class="qcard">
-      <h3>隐松海鲜火锅·粤菜<span>东区临湖 6 号楼 · 粤式火锅</span></h3>
-      <div class="qi"><p class="qp">“金牌花胶鸡汤。汤底浓稠，花胶够软。没放太多味精，这点挺好。”</p><div class="qm"><b>携程</b>游客点评 YoYo_8D4A9K0X 2026-05-22 · <a href="https://you.ctrip.com/food/10/21378273.html" target="_blank" rel="noopener">原文</a></div></div>
-      <div class="qi"><p class="qp">“脆皮乳鸽真的绝了！皮超级脆，咬下去咔嚓咔嚓的，肉又嫩又多汁，撕开的时候汤汁都流出来了。我一个人吃完一整只都没问题！”</p><div class="qm"><b>携程</b>游客点评 YoYo_4U1F5A6C 2026-03-14 · <a href="https://you.ctrip.com/food/10/21378273.html" target="_blank" rel="noopener">原文</a></div></div>
-      <div class="qi"><p class="qp">“包间挺安静的，适合谈事。服务员一直在旁边候着，添茶换碟子都挺及时的。建议你们要是请客可以订这，记得提前打电话问问包间有没有低消哈。”</p><div class="qm"><b>携程</b>游客点评 YoYo_6W4F7E9D 2025-08-18 · <a href="https://you.ctrip.com/food/10/21378273.html" target="_blank" rel="noopener">原文</a></div></div>
-    </article>
-  </div>
-  <p class="picktip">为什么只有这 11 家：其余门店没有搜到能对上铺位的公开探店原文，不硬凑。原文里的照片受平台防盗链和版权限制，本页不内嵌，点每条后面的「原文」进平台看原图；卡片下方三个按钮也能直接搜到当日菜单与最新评价。</p>
-</section>
-
-<section>
-  <div class="h2"><h2>三条现成吃法</h2><small>按人均和动线配好的组合，直接照着走</small></div>
-  <div class="routes">
-    <div class="route">
-      <div class="t">约会 / 看日落</div>
-      <h3>沿湖街区一顿饭</h3>
-      <p>先到 <b>米桃·蠡湖山房</b> 或 <b>溪荟·无锡宴</b> 订靠窗位，点一条松鼠桂鱼，日落前 40 分钟入座最稳。</p>
-      <p>饭后顺沿湖步道走 10 分钟到大剧院，人均 120–170 元。</p>
-    </div>
-    <div class="route">
-      <div class="t">朋友 / 吃肉</div>
-      <h3>西区吃完再逛</h3>
-      <p><b>松蒸 Chill Steam</b>（街区二楼）蒸海鲜，最后那锅海鲜粥是重点，人均约 200 元。</p>
-      <p>不想吃海鲜换 <b>小大董烤鸭</b> 或 <b>三出山火锅</b>，饭后街区看湖景。</p>
-    </div>
-    <div class="route">
-      <div class="t">工作日 / 赶时间</div>
-      <h3>B1 二十分钟解决</h3>
-      <p>东区 B1：<b>马记永</b>牛肉面、<b>池奈</b>咖喱蛋包饭、<b>米村拌饭</b>，人均 30–45 元。</p>
-      <p>西区 B1：<b>椿芽拌川</b>、<b>堡治汉堡</b>，地铁通道直达，不用出站。</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="h2"><h2>使用与数据说明</h2></div>
-  <div class="note">
-    <b>怎么看这份攻略</b>
-    <ul>
-      <li><b>标了「探店原话」的 11 家，是公众号、小红书、微博、大众点评公开文章的原文摘录</b>，每条都标了平台、篇名、日期和外链；摘录只做删节，省略处用「……」标出，不改写原句。</li>
-      <li><b>其余 72 家的「编辑点评」是本页编写的判断</b>，依据是品类、招牌菜、位置、人均和动线，不是平台原文；想看真实食客的完整评价与照片，点卡片下方对应按钮进站内看。</li>
-      <li>楼层与铺位能查到具体编号的已逐条标出（如 L1-93、L172N、B1-5），查不到的写「铺位待核」，不臆造。</li>
-      <li>每家卡片下方三个按钮：<b>高德</b>看位置、营业时间和环境照；<b>小红书</b>看探店笔记里的菜单实拍和出品；<b>点评</b>看评价与菜单（点评需登录账号）。外链都走平台站内搜索，店名变了也不会打不开。</li>
-      <li>人均取自平台公开快照，商圈调价频繁，到店前建议再确认一次；自助、海鲜按时价浮动较大。</li>
-      <li>湖景位不是每桌都有，热门店靠窗桌通常要提前订，节假日建议 1–2 天前订位。</li>
-      <li>本页本身可离线打开，但外链与「原文」需要联网；平台照片有防盗链且受版权限制，不内嵌，避免打开空白和转载风险。</li>
-    </ul>
-  </div>
-
-  <details>
-    <summary>放到 GitHub 上做成一个链接（3 步，约 2 分钟）</summary>
-    <ol>
-      <li>登录 GitHub，点右上角 <b>+ → New repository</b>，名字填 <code>wuxi-mixc-food</code>，选 <b>Public</b>，点 <b>Create repository</b>。</li>
-      <li>进入仓库，点 <b>Add file → Upload files</b>，把这个 <code>index.html</code> 拖进去，点 <b>Commit changes</b>。</li>
-      <li>仓库顶部 <b>Settings → Pages</b>，Source 选 <b>Deploy from a branch</b>，Branch 选 <b>main</b>、目录选 <b>/(root)</b>，点 <b>Save</b>。等约 1 分钟，访问 <code>https://你的用户名.github.io/wuxi-mixc-food/</code>。</li>
-    </ol>
-    <p style="font-size:13px;color:#4d4638">手机打开这个链接同样能搜索、筛选；想改内容，直接在 GitHub 网页里编辑 index.html 里的数据段即可。</p>
-  </details>
-</section>
-
-<footer>
-  无锡万象城全区域美食攻略 · 编制 2026-12-01 · 门店信息以商场现场与商户公告为准
-</footer>
-</div>
-
+<header class="top"><div class="wrap topin">
+  <a class="logo" href="#home">无锡万象城<i>美食地图 · 83 家</i></a>
+  <nav class="topnav"><a href="#home">首页</a><a href="#all">全部 83 家</a></nav>
+</div></header>
+<main class="wrap">
+  <section id="v-home" class="view"></section>
+  <section id="v-cat" class="view"></section>
+  <section id="v-all" class="view"></section>
+</main>
 <script>
 const DATA = [
 /* ===== 东区 · 沿湖街区 ===== */
@@ -584,8 +186,6 @@ const DATA = [
 {n:"金粒门",z:"西区",loc:"B1",c:"烘焙甜品",p:null,d:"现烤点心、零食",t:["排队"],no:"西区人流最猛的一家"},
 {n:"一栗",z:"西区",loc:"B1",c:"烘焙甜品",p:null,d:"栗子、干果",t:["零食"],no:"买伴手礼顺手"}
 ];
-
-/* 编辑点评：本页自己写的判断，非平台原文 */
 const R = {
 "米桃·蠡湖山房":"湖景和包厢能同时拿住的本帮菜，松鼠桂鱼、海鲜乌米泡饭是安全牌；靠窗桌少，提前一天订，两人三菜一汤正好。",
 "溪荟·无锡宴":"请长辈吃无锡菜的首选，脆鳝、花雕醉虾够体面；包间有低消，点菜前先问清。",
@@ -671,8 +271,6 @@ const R = {
 "金粒门":"现烤点心加零食，西区人流最猛；排队前先看清楚买什么。",
 "一栗":"栗子和干果，买伴手礼顺手；小份装适合带回家。"
 };
-
-/* 探店原话：公众号／小红书／微博／点评公开文章的原文摘录，含出处与日期 */
 const QUOTE = {
 "米桃·蠡湖山房": [
 {
@@ -849,106 +447,271 @@ const QUOTE = {
 }
 ]
 };
-
 const CATS = ["江浙本帮","日料","韩餐","火锅","烧肉烧烤","川湘","西餐","粤港","异国","面饭快餐","烘焙甜品","茶饮咖啡","自助"];
-const state = {q:"", zone:"all", cat:"all"};
+const G=[
+{
+"id": "worth",
+"name": "值得专程来",
+"desc": "湖景位、宴请桌，或别的商场吃不到的东西。预算放在这一组。",
+"who": "适合：请客、纪念日、带外地朋友",
+"items": [
+"米桃·蠡湖山房",
+"之外 Cheeway",
+"隐松海鲜火锅·粤菜",
+"溪荟·无锡宴",
+"雀蓝川菜",
+"松蒸 Chill Steam·蒸汽料理",
+"有山不远",
+"拾味烹鲜·台州小网海鲜",
+"翌日食鱼·HoF buranchi",
+"山缓缓火锅",
+"王品台塑牛排",
+"小大董烤鸭",
+"黑明厦门菜"
+],
+"reps": [
+"米桃·蠡湖山房",
+"之外 Cheeway",
+"隐松海鲜火锅·粤菜"
+]
+},
+{
+"id": "first",
+"name": "第一次来必点",
+"desc": "各家的招牌，第一次来照这个点不会踩空。",
+"who": "适合：第一次来、拿不定主意",
+"items": [
+"Moon向北日式料理",
+"寿司郎",
+"O'eat",
+"三出山火锅",
+"金泰兰 KINGTHAIA",
+"South 上青闽南火锅",
+"NEED 创意韩国料理",
+"茴悦",
+"西塔老太太泥炉烤肉",
+"山葵炙·鲜葵烤肉",
+"探鱼·鲜青椒爽麻烤鱼",
+"太二酸菜鱼",
+"Wagas 沃歌斯",
+"七欣天",
+"云野菌夫松茸火锅",
+"山川小町烤肉",
+"左庭右院鲜牛肉火锅",
+"彼德西餐厅",
+"捞王锅物料理",
+"新石器烤肉",
+"炭围日式烧肉",
+"牛排家 5US'PRIME",
+"藏の炎烤·荷尔蒙烧肉酒场",
+"龙吟大江户",
+"FRULI 芙力西餐厅",
+"sova 韩法餐桌",
+"下酒",
+"大白俄",
+"水天堂 Aqua Oasis",
+"裕笼新南洋料理",
+"金匠寿司",
+"阿萨中东料理"
+],
+"reps": [
+"Moon向北日式料理",
+"寿司郎",
+"O'eat"
+]
+},
+{
+"id": "family",
+"name": "带娃和长辈",
+"desc": "不辣、有位子、老人小孩都吃得下。",
+"who": "适合：一家老小、周末带娃",
+"items": [
+"星伦多自助料理·涮烤一体",
+"西贝莜面村",
+"绿茶餐厅",
+"必胜客",
+"HABA 亲子西餐厅",
+"上井精致料理",
+"合兴发茶冰室",
+"多伦多海鲜自助",
+"太兴餐厅",
+"豪客来牛排",
+"Nick&Nicky's Family 妮琪泰式家庭料理",
+"东盛炭烤自助料理",
+"欧记大排档",
+"盒马鲜生"
+],
+"reps": [
+"星伦多自助料理·涮烤一体",
+"西贝莜面村",
+"绿茶餐厅"
+]
+},
+{
+"id": "solo",
+"name": "一个人吃",
+"desc": "B1 出餐快、单价低，一个人坐着也不尴尬。",
+"who": "适合：工作日中午、一个人逛",
+"items": [
+"和合淳",
+"无夕",
+"池奈日式咖喱蛋包饭",
+"米村拌饭",
+"老韩煸鸡",
+"食其家",
+"马记永兰州牛肉面",
+"堡治汉堡",
+"椿芽鲜牛肉杭州拌川"
+],
+"reps": [
+"和合淳",
+"无夕",
+"池奈日式咖喱蛋包饭"
+]
+},
+{
+"id": "tea",
+"name": "下午茶与咖啡",
+"desc": "逛累了坐下来的地方，从咖啡到甜品。",
+"who": "适合：等人、歇脚、聊天",
+"items": [
+"Grid Coffee",
+"面包新语",
+"DQ 冰淇淋",
+"CHARLIETOWN 红茶公司",
+"满记甜品",
+"茉莉奶白",
+"茶百道",
+"阿嬷手作",
+"@AIT COFFEE",
+"De Coltelli 塔夏冰淇淋",
+"SOPU 颂璞料理面包厨房",
+"一栗",
+"入口天物",
+"茶芭蕾",
+"金粒门"
+],
+"reps": [
+"Grid Coffee",
+"面包新语",
+"DQ 冰淇淋"
+]
+}
+];
 
-/* 分类归并：标签型品类 */
-const CATMAP = {"异国":"异国","自助":"自助","烘焙甜品":"烘焙甜品","茶饮咖啡":"茶饮咖啡","面饭快餐":"面饭快餐","烧肉烧烤":"烧肉烧烤"};
+const state={q:"",zone:"all",cat:"all"};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function amapUrl(n){return "https://www.amap.com/search?query="+encodeURIComponent("无锡万象城 "+n)}
+function xhsUrl(n){return "https://www.xiaohongshu.com/search_result?keyword="+encodeURIComponent("无锡万象城 "+n)}
+function dpUrl(n){return "https://www.dianping.com/search/keyword/17/0_"+encodeURIComponent(n)}
+const byName={};DATA.forEach(d=>byName[d.n]=d);
 
-/* 外链一律指向平台站内搜索页：店名变化时也不会 404，点开就有内容 */
-function amapUrl(n){ return "https://www.amap.com/search?query=" + encodeURIComponent("无锡万象城 " + n); }
-function xhsUrl(n){ return "https://www.xiaohongshu.com/search_result?keyword=" + encodeURIComponent("无锡万象城 " + n); }
-function dpUrl(n){ return "https://www.dianping.com/search/keyword/17/0_" + encodeURIComponent(n); }
-
-function perText(p){ return p? '<b>¥'+p+'</b> 起 / 人均' : '人均未标'; }
-function zoneName(z){ return z; }
-
-function render(){
-  const q = state.q.trim().toLowerCase();
-  let list = DATA.filter(d=>{
-    if(state.zone!=="all" && d.z!==state.zone) return false;
-    if(state.cat!=="all" && d.c!==state.cat) return false;
-    if(!q) return true;
-    return (d.n+" "+d.d+" "+d.c+" "+d.loc+" "+(d.no||"")+" "+(R[d.n]||"")+" "+(QUOTE[d.n]?QUOTE[d.n].map(x=>x.q+" "+x.src).join(" "):"")).toLowerCase().includes(q);
-  });
-  list.sort((a,b)=>{
-    if(a.p===null && b.p===null) return 0;
-    if(a.p===null) return 1;
-    if(b.p===null) return -1;
-    return a.p-b.p;
-  });
-  const g = document.getElementById("grid");
-  g.innerHTML = list.map((d,i)=>`
-    <article class="card">
-      <div class="cname"><span class="rank">${String(i+1).padStart(2,"0")}</span><a href="${amapUrl(d.n)}" target="_blank" rel="noopener" title="在高德地图查看位置与环境照">${d.n}</a></div>
-      <div class="loc"><em>${d.z}</em> · ${d.loc}</div>
-      <div class="dish"><span>招牌：</span>${d.d}</div>
-      <div class="tags">
-        ${d.t.map(t=>`<span class="tag ${t==="湖景"?"lake":(t==="热门"||t==="排队"?"gold":"")}">${t}</span>`).join("")}
-        <span class="tag">${d.c}</span>
-      </div>
-      <div class="ed"><b>编辑点评</b>${R[d.n]||d.no||""}</div>
-      ${QUOTE[d.n]?`<div class="quotes"><div class="qh">探店原话<i>原文摘录</i></div>`+QUOTE[d.n].map(x=>`<p class="qp">“${x.q}”</p><div class="qs">${x.p}${x.sl} ${x.d} · `+`<a href="${x.u}" target="_blank" rel="noopener">看原文</a></div>`).join("")+`</div>`:""}
-      <div class="per">${perText(d.p)}</div>
-      <div class="acts">
-        <a class="b" href="${amapUrl(d.n)}" target="_blank" rel="noopener">高德 · 位置与环境照</a>
-        <a href="${xhsUrl(d.n)}" target="_blank" rel="noopener">小红书 · 菜单实拍</a>
-        <a href="${dpUrl(d.n)}" target="_blank" rel="noopener">点评 · 评价与菜单</a>
-      </div>
-    </article>`).join("");
-  document.getElementById("empty").style.display = list.length? "none":"block";
-  document.getElementById("count").textContent = "共 "+list.length+" 家";
-  // zone counts（不受筛选影响，始终显示总盘）
-  const cw = DATA.filter(d=>d.z==="西区").length, ce = DATA.filter(d=>d.z==="东区").length, cl = DATA.filter(d=>d.z==="沿湖").length;
-  document.getElementById("c-west").textContent = cw+" 家";
-  document.getElementById("c-east").textContent = ce+" 家";
-  document.getElementById("c-lake").textContent = cl+" 家";
-  document.getElementById("topN").textContent = DATA.length;
-  document.getElementById("topL").textContent = DATA.filter(d=>d.t.includes("湖景")).length;
-  document.getElementById("topC").textContent = DATA.filter(d=>d.p && d.p<=60).length;
-  document.getElementById("z-lake").classList.toggle("on", state.zone==="沿湖");
-  document.getElementById("z-east").classList.toggle("on", state.zone==="东区");
-  document.getElementById("z-west").classList.toggle("on", state.zone==="西区");
+function card(d){
+  const q=(QUOTE[d.n]||[])[0];
+  return `<article class="sc">
+    <div class="sc-top"><h3>${esc(d.n)}</h3><span class="pr${d.p?"":" off"}">${d.p?"人均 "+d.p:"人均未标"}</span></div>
+    <div class="meta">${d.loc.indexOf(d.z)===0?"":`<span class="zn">${d.z}</span>`}<span>${esc(d.loc)}</span><span class="ct">${d.c}</span></div>
+    <p class="sig"><b>招牌</b>${esc(d.d||"—")}</p>
+    ${R[d.n]?`<p class="edt">${esc(R[d.n])}</p>`:""}
+    ${q?`<blockquote class="qt"><p>“${esc(q.q)}”</p><cite>${q.p}${esc(q.sl)} · ${q.d} · <a href="${q.u}" target="_blank" rel="noopener">原文</a></cite></blockquote>`:""}
+    ${d.no?`<p class="tip">${esc(d.no)}</p>`:""}
+    <div class="acts">
+      <a href="${amapUrl(d.n)}" target="_blank" rel="noopener">高德地图</a>
+      <a href="${xhsUrl(d.n)}" target="_blank" rel="noopener">看菜单照片</a>
+      <a href="${dpUrl(d.n)}" target="_blank" rel="noopener">看评价</a>
+    </div>
+  </article>`;
 }
 
-/* 品类 chips */
-const catbar = document.getElementById("catbar");
-const allBtn = document.createElement("button");
-allBtn.className="chip on"; allBtn.textContent="全部"; allBtn.dataset.cat="all";
-catbar.appendChild(allBtn);
-CATS.forEach(c=>{
-  const b=document.createElement("button");
-  b.className="chip"; b.textContent=c; b.dataset.cat=c;
-  catbar.appendChild(b);
-});
-catbar.addEventListener("click",e=>{
-  const b=e.target.closest("button"); if(!b) return;
-  state.cat=b.dataset.cat;
-  [...catbar.querySelectorAll("button")].forEach(x=>x.classList.toggle("on",x===b));
-  render();
-});
-
-/* 区域 chips + 地图点击 */
-function setZone(z){
-  state.zone = z;
-  [...document.querySelectorAll("#zonebar button")].forEach(x=>x.classList.toggle("on", x.dataset.zone===z));
-  render();
+function renderHome(){
+  const v=document.getElementById("v-home");
+  v.innerHTML=`<section class="hero">
+    <p class="kicker">无锡万象城 · 全区域</p>
+    <h1>美食地图</h1>
+    <p class="sub">83 家，按场景分五类。点一类进去，只看这一类的推荐、招牌和铺位。</p>
+  </section>
+  <div class="cats">${G.map((g,i)=>`<a class="catcard" href="#${g.id}">
+      <div class="cc-top"><span class="cc-n">0${i+1}</span><span>${g.items.length} 家</span></div>
+      <h2>${g.name}</h2><p>${g.desc}</p>
+      <ul>${g.reps.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+      <span class="cc-go">进去看 →</span></a>`).join("")}</div>
+  <a class="allentry" href="#all"><b>看全部 83 家</b><span>按区域、品类筛；可搜店名、菜名和探店原话</span></a>
+  <p class="foot">编辑点评为人工判断，摘录处均标明平台与日期；铺位、人均以现场为准。</p>`;
 }
-document.getElementById("zonebar").addEventListener("click",e=>{
-  const b=e.target.closest("button"); if(b) setZone(b.dataset.zone);
-});
-[["z-west","西区"],["z-east","东区"],["z-lake","沿湖"]].forEach(([id,z])=>{
-  document.getElementById(id).addEventListener("click",()=>{
-    setZone(state.zone===z?"all":z);
+
+function renderCat(id){
+  const g=G.find(x=>x.id===id);
+  const v=document.getElementById("v-cat");
+  v.innerHTML=`<div class="chead">
+      <a class="back" href="#home">← 回首页</a>
+      <h1>${g.name}<em>${g.items.length} 家</em></h1>
+      <p>${g.desc}</p><p class="who">${g.who}</p></div>
+    <div class="slist">${g.items.map(n=>card(byName[n])).join("")}</div>
+    <nav class="pager">${G.filter(x=>x.id!==id).map(x=>`<a href="#${x.id}">${x.name}<i>${x.items.length}</i></a>`).join("")}</nav>`;
+}
+
+function drawAll(){
+  const q=state.q.trim().toLowerCase();
+  let list=DATA.filter(d=>{
+    if(state.zone!=="all"&&d.z!==state.zone)return false;
+    if(state.cat!=="all"&&d.c!==state.cat)return false;
+    if(!q)return true;
+    const hay=(d.n+" "+d.d+" "+d.c+" "+d.loc+" "+(d.no||"")+" "+(R[d.n]||"")+" "+(QUOTE[d.n]?QUOTE[d.n].map(x=>x.q+" "+x.sl).join(" "):"")).toLowerCase();
+    return hay.includes(q);
   });
-});
+  const zo={"沿湖":0,"东区":1,"西区":2};
+  list.sort((a,b)=>zo[a.z]-zo[b.z]||((b.p||0)-(a.p||0))||a.n.localeCompare(b.n,"zh"));
+  document.getElementById("cnt").textContent=list.length+" 家";
+  document.getElementById("alist").innerHTML=list.length?list.map(card).join(""):`<p class="empty">没有匹配的店，换个词试试（如「火锅」「湖景」「寿司」）。</p>`;
+}
 
-document.getElementById("q").addEventListener("input",e=>{
-  state.q=e.target.value; render();
-});
+function renderAll(){
+  const v=document.getElementById("v-all");
+  if(!v.dataset.init){
+    const zc=[["all","全部"],["沿湖","沿湖"],["东区","东区"],["西区","西区"]].map(([k,t])=>{
+      const c=k==="all"?DATA.length:DATA.filter(d=>d.z===k).length;
+      return `<button class="chip${k===state.zone?" on":""}" data-z="${k}">${t}<s>${c}</s></button>`;}).join("");
+    const cc=[["all","全部品类"]].concat(CATS.map(c=>[c,c])).map(([k,t])=>{
+      const c=k==="all"?DATA.length:DATA.filter(d=>d.c===k).length;
+      return `<button class="chip${k===state.cat?" on":""}" data-c="${k}">${t}<s>${c}</s></button>`;}).join("");
+    v.innerHTML=`<div class="chead"><a class="back" href="#home">← 回首页</a><h1>全部 83 家<em id="cnt"></em></h1>
+      <p>按区域、品类筛；搜索框可搜店名、菜名、点评和探店原话。</p></div>
+      <div class="tools"><input id="sq" placeholder="搜店名 / 菜名 / 火锅 / 湖景" value="${esc(state.q)}">
+        <div class="chips" id="zchips">${zc}</div><div class="chips" id="cchips">${cc}</div></div>
+      <div class="slist" id="alist"></div>`;
+    v.dataset.init="1";
+    document.getElementById("sq").addEventListener("input",e=>{state.q=e.target.value;drawAll()});
+    document.getElementById("zchips").addEventListener("click",e=>{
+      const b=e.target.closest("[data-z]");if(!b)return;
+      state.zone=b.dataset.z;
+      document.querySelectorAll("#zchips .chip").forEach(x=>x.classList.toggle("on",x.dataset.z===state.zone));
+      drawAll();});
+    document.getElementById("cchips").addEventListener("click",e=>{
+      const b=e.target.closest("[data-c]");if(!b)return;
+      state.cat=b.dataset.c;
+      document.querySelectorAll("#cchips .chip").forEach(x=>x.classList.toggle("on",x.dataset.c===state.cat));
+      drawAll();});
+  }
+  drawAll();
+}
 
-render();
+function route(){
+  const h=(location.hash||"#home").replace(/^#/,"")||"home";
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+  if(h==="all"){document.getElementById("v-all").classList.add("on");renderAll();document.title="全部 83 家 · 无锡万象城美食地图";}
+  else if(G.some(g=>g.id===h)){
+    const g=G.find(x=>x.id===h);
+    document.getElementById("v-cat").classList.add("on");renderCat(h);
+    document.title=g.name+" · 无锡万象城美食地图";
+  }else{
+    document.getElementById("v-home").classList.add("on");renderHome();
+    document.title="无锡万象城 · 美食地图";
+  }
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+
 </script>
 </body>
 </html>
